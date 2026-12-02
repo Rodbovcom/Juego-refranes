@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refranes cruzados · Juegos diarios</title>
+<meta name="description" content="Siete juegos nuevos cada día: refranes cruzados, el chousco, conexiones, una escalera de palabras, cifras contrarreloj, duelos de insultos y frases célebres.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Refranes cruzados · Juegos diarios">
+<meta property="og:description" content="Siete juegos nuevos cada día: refranes cruzados, el chousco, conexiones, una escalera de palabras, cifras contrarreloj, duelos de insultos y frases célebres.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--green:#43a66b;--card:#fff;--accent:#7658d6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--card:#1b1e29;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,620px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(28px,6.5vw,40px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer}
+.racha{text-align:center;margin:18px 0 4px;font-weight:800;font-size:16px}.progreso{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.juegos{display:grid;gap:10px}
+.juego{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 8px 24px var(--shadow);transition:transform .15s}
+.juego:hover{transform:translateY(-2px);border-color:var(--accent)}.juego .ico{font-size:30px;width:40px;text-align:center}.juego b{display:block;font-size:16px}.juego small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.juego .estado{margin-left:auto;text-align:right;font-size:13px;font-weight:700;white-space:nowrap}.juego .estado.pendiente{color:var(--accent)}.juego .estado.hecho{color:var(--green)}
+.juego.jugado{background:linear-gradient(90deg,var(--card),var(--badgebg))}
+.compartir{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px;text-align:center}.compartir p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.compartir pre{text-align:left;background:var(--key);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;white-space:pre-wrap;margin:0 0 12px}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.wa{background:#1f9d55}.tg{background:#229ed9}.alt{background:var(--key);color:var(--ink)}
+.pie{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){.juego{transition:none}}
+</style>
+</head>
+<body><main>
+<header><div class="logo">Juegos diarios</div><h1>Refranes cruzados</h1><div class="subtitle">Siete retos nuevos cada día a las 2:00 y una historia por temporadas. ¿Cuántos haces hoy?</div></header>
+<div class="racha" id="racha"></div>
+<div class="progreso" id="progreso"></div>
+<div class="juegos" id="juegos"></div>
+<div class="compartir" id="compartir" hidden>
+  <p>Comparte tu día completo en un solo mensaje:</p>
+  <pre id="textoDia"></pre>
+  <div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar</button></div>
+</div>
+<p class="pie">Tus resultados y rachas se guardan en este navegador.</p>
+</main>
+<script src="/menu.js"></script>
+<script>
+(function(){
+  const C=window.JUEGOS_COMUN,$=id=>document.getElementById(id);
+  const hoy=C.resumenDelDia(),racha=C.rachaGlobal(),hechos=hoy.filter(j=>j.jugado).length;
+  $('racha').textContent=racha>1?`🔥 Llevas ${racha} días seguidos jugando`:racha===1?'🔥 Racha: 1 día. ¡Vuelve mañana para seguirla!':'🔥 Juega hoy para empezar tu racha';
+  $('progreso').textContent=hechos===hoy.length?'¡Has completado todos los juegos de hoy!':`Hoy llevas ${hechos} de ${hoy.length} juegos.`;
+  $('juegos').innerHTML=hoy.map(j=>`<a class="juego${j.jugado?' jugado':''}" href="${j.url}"><span class="ico">${j.icono}</span><div><b>${j.nombre}</b><small>${j.desc} · #${C.numeroHoy(j)}</small></div><span class="estado ${j.jugado?'hecho':'pendiente'}">${j.jugado?'✅ '+j.texto.replace(/^\S+\s/,''):'Jugar →'}</span></a>`).join('');
+  if(!hechos)return;
+  const [a,m,d]=C.hoyISO().split('-');
+  const texto=`Mis juegos del ${Number(d)}/${Number(m)}:\n`+hoy.filter(j=>j.jugado).map(j=>j.texto).join('\n')+(racha>1?`\n🔥 ${racha} días seguidos`:'');
+  $('textoDia').textContent=texto;$('compartir').hidden=false;
+  const url=/^https?:/.test(location.href)?location.origin+'/':'';
+  const msg=()=>url?texto+'\n'+url:texto,abrir=u=>window.open(u,'_blank','noopener');
+  $('shareWa').onclick=()=>abrir('https://wa.me/?text='+encodeURIComponent(msg()));
+  $('shareTg').onclick=()=>abrir('https://t.me/share/url?url='+encodeURIComponent(url||texto)+(url?'&text='+encodeURIComponent(texto):''));
+  if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.onclick=()=>navigator.share(url?{text:texto,url}:{text:texto}).catch(()=>{})}
+  $('share').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resumen:',msg())}};
+})();
+</script>
+</body>
+</html>

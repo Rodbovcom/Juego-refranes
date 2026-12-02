@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conexiones refraneras</title>
+<meta name="description" content="20 palabras, 5 refranes: cuatro de verdad y uno de Rodrigo. ¿Sabes agruparlas?">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Conexiones refraneras">
+<meta property="og:description" content="20 palabras, 5 refranes: cuatro de verdad y uno de Rodrigo. ¿Sabes agruparlas?">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/conexiones">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-conexiones.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--gray:#7c8497;--card:#fff;--accent:#7658d6;--tile:#eef0f6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;--n1:#e6b93d;--n2:#43a66b;--n3:#3984e8;--n4:#8e5bd6;--n5:#e2556b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--tile:#2a2f3f;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,650px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.question{font-size:14px;color:var(--muted);text-align:center;margin:16px 0 14px}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:13px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.grupos{display:grid;gap:7px;margin-bottom:7px}
+.grupo{border-radius:10px;padding:10px 12px;text-align:center;color:#fff}.grupo b{display:block;font-size:15px}.grupo small{display:block;font-size:12px;letter-spacing:.06em;margin-top:3px;opacity:.95}.grupo .etq{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;opacity:.9;margin-bottom:2px}
+.grupo.n1{background:var(--n1);color:#2b2205}.grupo.n2{background:var(--n2)}.grupo.n3{background:var(--n3)}.grupo.n4{background:var(--n4)}.grupo.n5{background:var(--n5)}.grupo.pend{opacity:.55}
+.tablero{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.ficha{background:var(--tile);color:var(--ink);border-radius:10px;min-height:clamp(52px,14vw,64px);padding:4px 3px;font-size:clamp(11px,3.2vw,14px);font-weight:800;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.15}
+.ficha.sel{background:var(--ink);color:var(--bg)}.ficha{position:relative}body.fest .ficha::after{content:var(--icono);position:absolute;top:2px;right:4px;font-size:11px;opacity:.55}
+.fallos{display:flex;justify-content:center;align-items:center;gap:6px;margin:16px 0 4px;font-size:13px;color:var(--muted)}.fallos i{width:11px;height:11px;border-radius:50%;background:var(--ink);display:inline-block}.fallos i.gastado{background:var(--line)}
+.message{min-height:24px;text-align:center;font-size:14px;font-weight:650;margin:8px 0 0}
+.acciones{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.acciones .alt,.sharebtns .alt{background:var(--key);color:var(--ink)}
+#result{display:none;text-align:center;margin-top:16px}#resultTitle{font-size:20px;font-weight:850;margin-bottom:6px}.note{font-size:14px;line-height:1.5;color:var(--muted)}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.wa{background:#1f9d55}.tg{background:#229ed9}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.aparece{animation:aparece .35s ease-out}@keyframes aparece{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.leyenda{display:grid;gap:5px;margin:8px 0}.leyenda .grupo{padding:6px 10px;font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.stats b{display:block;font-size:26px}.stats span{font-size:11px;color:var(--muted)}
+.dist{display:grid;gap:5px}.drow{display:flex;align-items:center;gap:6px;font-size:13px}.drow i{font-style:normal;width:62px;text-align:right;color:var(--muted)}.dbar{background:var(--gray);color:#fff;padding:2px 7px;border-radius:4px;text-align:right;min-width:24px;font-weight:700}.dbar.hoy{background:var(--green)}
+
+.volando{position:fixed;z-index:25;margin:0;pointer-events:none;transition:transform .45s cubic-bezier(.5,0,.3,1),opacity .45s ease;display:flex;align-items:center;justify-content:center}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.shake,.aparece{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Estadísticas">📊</button></div><div class="logo">El reto lingüístico diario</div><h1>Conexiones refraneras</h1><div class="subtitle">Cuatro refranes de verdad… y uno de Rodrigo.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Reto del día</span><span class="badge">5 grupos de 4</span></div>
+<p class="question">Forma grupos de cuatro palabras del mismo refrán.</p>
+<div class="grupos" id="grupos"></div>
+<div class="tablero" id="tablero" aria-label="Palabras"></div>
+<div class="fallos" id="fallos" aria-label="Fallos restantes"></div>
+<div class="message" id="message" aria-live="polite">Cargando el reto…</div>
+<div class="acciones" id="acciones"><button type="button" class="alt" id="btnBarajar">Barajar</button><button type="button" class="alt" id="btnQuitar">Deseleccionar</button><button type="button" id="btnComprobar" disabled>Comprobar</button></div>
+<div id="result"><div id="resultTitle"></div><p class="note" id="resultNota"></p><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próximo reto en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mis estadísticas</button></div>
+</section>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>En el tablero hay <b>20 palabras</b> que salen de <b>5 refranes</b>. Agrúpalas de cuatro en cuatro.</p>
+<ul><li>Toca cuatro palabras y pulsa <b>Comprobar</b>.</li><li>Si aciertas, se revela el refrán. Si te falta solo una, te avisaremos con un «¡Casi!».</li><li>Tienes <b>4 fallos</b>. Repetir una combinación ya probada no cuenta.</li><li>Ojo: muchas palabras parecen de un grupo y son de otro.</li></ul>
+<p>Cuatro refranes son de verdad. El quinto es <b>un refrán cruzado de Rodrigo</b>. Dificultad de cada grupo:</p>
+<div class="leyenda"><div class="grupo n1">Fácil</div><div class="grupo n2">Normal</div><div class="grupo n3">Difícil</div><div class="grupo n4">Muy difícil</div><div class="grupo n5">🎭 El de Rodrigo</div></div>
+<p>Hay un reto nuevo cada día a las 2:00 de la madrugada (hora peninsular). Si recargas la página, tu partida sigue donde la dejaste.</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tus estadísticas</h2><div class="stats" id="statsNums"></div><p style="margin:0 0 8px;font-weight:700;color:var(--ink)">Fallos al completar</p><div class="dist" id="statsDist"></div><p style="font-size:12px;margin-top:14px">Se guardan en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+const COLORES={1:'🟨',2:'🟩',3:'🟦',4:'🟪',5:'🟥'};
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const message=$('message');
+let estado=null,orden=[],seleccion=new Set(),enviando=false,shareText='',terminado=false;
+
+function grupoHtml(g,{pendiente=false,conNota=false}={}){
+  const etq=g.nivel===5?'<div class="etq">🎭 El de Rodrigo</div>':'';
+  const nota=conNota&&g.nota?`<small style="margin-top:6px;font-style:italic">${esc(g.nota)}</small>`:'';
+  return `<div class="grupo n${g.nivel}${pendiente?' pend':''}">${etq}<b>${esc(g.refran)}</b><small>${g.palabras.map(esc).join(' · ')}</small>${nota}</div>`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function pintar(nuevoNivel=null){
+  $('dayLabel').textContent='Reto #'+estado.numero;
+  const gr=$('grupos');
+  if(estado.finished&&estado.todos){
+    const resueltos=new Set(estado.resueltos.map(g=>g.refran));
+    gr.innerHTML=estado.todos.map(g=>grupoHtml(g,{pendiente:!resueltos.has(g.refran),conNota:true})).join('');
+  }else gr.innerHTML=estado.resueltos.map(g=>grupoHtml(g)).join('');
+  if(nuevoNivel&&!SIN_ANIM){const el=[...gr.children].find(c=>c.classList.contains('n'+nuevoNivel));if(el)el.classList.add('aparece')}
+  const tab=$('tablero');tab.innerHTML='';
+  if(!estado.finished){orden=orden.filter(w=>estado.palabras.includes(w));estado.palabras.forEach(w=>{if(!orden.includes(w))orden.push(w)});
+    orden.forEach(w=>{const b=document.createElement('button');b.type='button';b.className='ficha'+(seleccion.has(w)?' sel':'');b.textContent=w;b.setAttribute('aria-pressed',seleccion.has(w));b.onclick=()=>alternar(w);tab.appendChild(b)})}
+  const restantes=estado.maxErrores-estado.errores;
+  $('fallos').innerHTML='Fallos restantes: '+Array.from({length:estado.maxErrores},(_,i)=>`<i class="${i<restantes?'':'gastado'}"></i>`).join('');
+  $('btnComprobar').disabled=seleccion.size!==4||enviando||estado.finished;
+  $('acciones').style.display=estado.finished?'none':'';
+  $('fallos').style.display=estado.finished?'none':'';
+}
+/* Las cuatro fichas acertadas vuelan hasta su barra de color */
+function volar(origen,nivel){
+  if(SIN_ANIM||!origen.length)return;
+  const destino=[...$('grupos').children].find(c=>c.classList.contains('n'+nivel));if(!destino)return;
+  const d=destino.getBoundingClientRect();destino.style.opacity='0';
+  const clones=origen.map((o,i)=>{const c=document.createElement('div');c.className='ficha sel volando';c.textContent=o.texto;
+    Object.assign(c.style,{left:o.rect.left+'px',top:o.rect.top+'px',width:o.rect.width+'px',height:o.rect.height+'px'});document.body.appendChild(c);
+    const dx=d.left+d.width*(i+.5)/4-(o.rect.left+o.rect.width/2),dy=d.top+d.height/2-(o.rect.top+o.rect.height/2);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${dx}px,${dy}px) scale(.8)`;c.style.opacity='.2'}));return c});
+  setTimeout(()=>{clones.forEach(c=>c.remove());destino.style.transition='opacity .2s';destino.style.opacity='1'},460);
+}
+function alternar(w){if(estado.finished||enviando)return;if(seleccion.has(w))seleccion.delete(w);else if(seleccion.size<4)seleccion.add(w);pintar()}
+function sacudir(){if(SIN_ANIM)return;const t=$('tablero');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
+
+async function comprobar(){
+  if(seleccion.size!==4||enviando||estado.finished)return;
+  enviando=true;pintar();
+  try{
+    const res=await fetch('/api/conexiones/intento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero,palabras:[...seleccion]})});
+    const r=await res.json();
+    if(res.status===409){message.textContent='El reto ha cambiado. Recarga la página para ver el de hoy.';return}
+    if(res.status===403){message.textContent='Ya has jugado el reto de hoy. Recarga la página para ver tu resultado.';return}
+    if(!res.ok){message.textContent=r.error||'No se ha podido comprobar. Inténtalo de nuevo.';return}
+    if(r.repetido){message.textContent='Ya has probado esa combinación.';sacudir();return}
+    const origen=r.correcto?[...$('tablero').children].filter(b=>seleccion.has(b.textContent)).map(b=>({texto:b.textContent,rect:b.getBoundingClientRect()})):[];
+    estado=r;
+    if(r.correcto){seleccion.clear();const g=r.resueltos[r.resueltos.length-1];message.textContent=g.nivel===5?'¡Has pillado a Rodrigo!':'¡Bien! Grupo encontrado.';pintar(g.nivel);volar(origen,g.nivel)}
+    else{message.textContent=r.unoMenos?'¡Casi! Te falta una.':'No es un grupo.';sacudir();pintar()}
+    if(r.finished)finalizar(true);
+  }catch(e){message.textContent='No se ha podido comprobar. Revisa la conexión e inténtalo de nuevo.'}
+  finally{enviando=false;if(estado)pintar()}
+}
+
+function finalizar(enVivo){
+  terminado=true;
+  $('result').style.display='block';
+  $('resultTitle').textContent=estado.ganado?(estado.errores===0?'¡Perfecto, sin fallos!':'¡Reto completado!'):'Se acabaron los fallos';
+  $('resultNota').textContent=estado.ganado?'':'Arriba tienes los grupos que faltaban.';
+  message.textContent='';
+  shareText=`Conexiones refraneras #${estado.numero} ${estado.ganado?'🎉':'😅'}\n`+(estado.historial||[]).map(h=>h.map(n=>COLORES[n]||'⬜').join('')).join('\n');
+  guardarResultado();iniciarCuenta();pintar();
+  if(enVivo){if(estado.ganado)confeti();setTimeout(()=>abrir('mStats'),estado.ganado&&!SIN_ANIM?1800:900)}
+}
+
+/* ESTADÍSTICAS (en el navegador) */
+function leerStats(){try{return JSON.parse(localStorage.getItem('rcx_stats'))||{}}catch(e){return {}}}
+function guardarResultado(){try{const st=leerStats();if(!st[estado.numero]){st[estado.numero]={w:estado.ganado,e:estado.errores};localStorage.setItem('rcx_stats',JSON.stringify(st))}}catch(e){}}
+function pintarStats(){
+  const st=leerStats(),nums=Object.keys(st).map(Number).sort((a,b)=>a-b),hoyN=estado?estado.numero:0;
+  const jugadas=nums.length,ganadas=nums.filter(n=>st[n].w).length,dist=[0,0,0,0];
+  nums.forEach(n=>{if(st[n].w&&st[n].e>=0&&st[n].e<=3)dist[st[n].e]++});
+  let mejor=0,run=0,prev=null;nums.forEach(n=>{run=st[n].w?((prev!==null&&n===prev+1&&st[prev].w)?run+1:1):0;mejor=Math.max(mejor,run);prev=n});
+  let actual=0,n=st[hoyN]?hoyN:hoyN-1;while(st[n]&&st[n].w){actual++;n--}
+  $('statsNums').innerHTML=[[jugadas,'Jugadas'],[jugadas?Math.round(ganadas*100/jugadas):0,'% completadas'],[actual,'Racha actual'],[mejor,'Mejor racha']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  const max=Math.max(1,...dist),hoy=st[hoyN],etq=['Sin fallos','1 fallo','2 fallos','3 fallos'];
+  $('statsDist').innerHTML=dist.map((v,i)=>`<div class="drow"><i>${etq[i]}</i><div class="dbar${hoy&&hoy.w&&hoy.e===i?' hoy':''}" style="width:${Math.max(8,v/max*100)}%">${v}</div></div>`).join('');
+}
+
+/* VENTANAS */
+function abrir(id){if(id==='mStats')pintarStats();$(id).classList.add('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>abrir('mAyuda');$('btnStats').onclick=()=>abrir('mStats');$('btnStats2').onclick=()=>abrir('mStats');
+try{if(!localStorage.getItem('rcx_visto')){abrir('mAyuda');localStorage.setItem('rcx_visto','1')}}catch(e){}
+
+/* BOTONES */
+$('btnComprobar').onclick=comprobar;
+$('btnQuitar').onclick=()=>{seleccion.clear();pintar()};
+$('btnBarajar').onclick=()=>{for(let i=orden.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[orden[i],orden[j]]=[orden[j],orden[i]]}pintar()};
+
+/* COMPARTIR */
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+$('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+$('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+
+/* CUENTA ATRÁS hasta las 2:00 (hora peninsular) */
+let cuentaTimer=null;
+const HORA_CAMBIO=2; // los retos cambian a las 2:00 (hora peninsular)
+function segundosHastaMedianoche(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=$('cuenta');const tic=()=>{const t=segundosHastaMedianoche();if(t>=86400-2){el.textContent='¡Ya hay reto nuevo! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* CONFETI */
+function confeti(){if(SIN_ANIM)return;const cv=$('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#e6b93d','#43a66b','#3984e8','#8e5bd6','#e2556b'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+
+/* ARRANQUE: el servidor devuelve también lo que este jugador ya ha hecho hoy */
+(async function init(){
+  try{
+    const res=await fetch('/api/conexiones/reto',{cache:'no-store'});
+    if(!res.ok)throw new Error();
+    estado=await res.json();orden=[...estado.palabras];
+    pintar();
+    if(estado.finished)finalizar(false);
+    else message.textContent=estado.resueltos.length||estado.errores?'Sigues donde lo dejaste.':'Elige cuatro palabras.';
+  }catch(e){message.textContent='No se ha podido cargar el reto. Recarga la página.'}
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué diría Rodrigo aquí?</title>
+<meta name="description" content="Rodrigo cruza refranes. Adivina la palabra que ha cambiado en 5 intentos. Un reto nuevo cada día.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="¿Qué diría Rodrigo aquí?">
+<meta property="og:description" content="Rodrigo cruza refranes. Adivina la palabra que ha cambiado en 5 intentos. Un reto nuevo cada día.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/rodrigo">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-rodrigo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--gray:#7c8497;--card:#fff;--accent:#7658d6;--tile:#fff;--key:#e7eaf2;--filled:#a8b0c4;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--tile:#1b1e29;--key:#353b4e;--filled:#6a7189;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,650px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap;display:inline-block}
+.question{font-size:14px;color:var(--muted);text-align:center;margin:20px 0 8px}.phrase{font-size:clamp(21px,5vw,29px);line-height:1.45;font-weight:750;text-align:center;margin:0 auto 20px;max-width:520px}.blank{display:inline-block;color:var(--accent);border-bottom:3px solid var(--accent);min-width:90px;padding:0 7px 2px;letter-spacing:.08em;white-space:nowrap}.blank.resuelta{color:#fff;background:var(--green);border-bottom-color:var(--green);border-radius:8px;letter-spacing:.02em;min-width:0;animation:resuelta .5s ease}.blank.fallada{background:var(--gray)}@keyframes resuelta{0%{transform:scale(.8);opacity:0}100%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.blank.resuelta{animation:none}}
+.grid{width:100%;display:grid;grid-template-columns:100%;gap:7px;margin:20px auto 18px}.row{width:100%;display:flex;gap:5px;justify-content:center}.tile{flex:1;min-width:0;max-width:54px;height:clamp(42px,12vw,56px);border:2px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(19px,5.6vw,25px);font-weight:800;text-transform:uppercase;background:var(--tile);color:var(--ink)}.tile.filled{border-color:var(--filled)}.tile.active{cursor:pointer}.tile.sel{border-color:var(--accent);box-shadow:0 0 0 3px #7658d62e}body.fest .tile:empty{border-color:transparent;background:transparent}body.fest .tile.sel:empty{border-color:var(--accent)}body.fest .tile:empty::before{content:var(--icono);font-size:clamp(26px,7.5vw,36px);line-height:1}.tile.blue{background:var(--blue);border-color:var(--blue);color:white}.tile.green{background:var(--green);border-color:var(--green);color:white}.tile.gray{background:var(--gray);border-color:var(--gray);color:white}
+.controls{display:flex;gap:8px;justify-content:center;align-items:center}input{width:100%;max-width:270px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;text-align:center;outline:none}input:focus{border-color:var(--accent)}button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:13px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.message{min-height:24px;text-align:center;font-size:14px;font-weight:650;margin:12px 0 0}.keyboard{display:grid;gap:6px;margin-top:18px}.keyrow{display:flex;justify-content:center;gap:4px}.key{min-width:0;flex:1;max-width:42px;padding:12px 0;background:var(--key);color:var(--ink);border-radius:6px;font-size:13px}.key.wide{flex:1.6;max-width:72px;font-size:11px}.key.blue{background:var(--blue);color:white}.key.green{background:var(--green);color:white}.key.gray{background:var(--gray);color:white}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:18px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.hint{text-align:center;font-size:13px;color:var(--muted);margin-top:13px}.bottom{text-align:center;color:var(--muted);font-size:12px;margin-top:18px;line-height:1.5}
+#result{display:none;text-align:center;margin-top:16px}.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}.sharebtns .wa{background:#1f9d55}.sharebtns .tg{background:#229ed9}.sharebtns .alt{background:var(--key);color:var(--ink)}.resultword{font-size:22px;font-weight:850;color:var(--green)}.note{font-size:14px;line-height:1.5;color:var(--muted)}
+header{position:relative}.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.tile.pop{animation:pop .12s ease-out}@keyframes pop{50%{transform:scale(1.1)}}
+.tile.flip{animation:flip .3s ease-in-out}@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.row.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.ex{display:flex;gap:4px;margin:6px 0}.ex .tile{max-width:36px;height:36px;font-size:16px;flex:0 0 36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.stats b{display:block;font-size:26px}.stats span{font-size:11px;color:var(--muted)}
+.dist{display:grid;gap:5px}.drow{display:flex;align-items:center;gap:6px;font-size:13px}.drow i{font-style:normal;width:14px;text-align:right}.dbar{background:var(--gray);color:#fff;padding:2px 7px;border-radius:4px;text-align:right;min-width:24px;font-weight:700}.dbar.hoy{background:var(--green)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.tile.pop,.tile.flip,.row.shake{animation:none}}
+@media(max-width:390px){.panel{padding:15px}.key{font-size:11px}.key.wide{font-size:10px}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Estadísticas">📊</button></div><div class="logo">El reto lingüístico diario</div><h1>¿Qué diría Rodrigo aquí?</h1><div class="subtitle">Refranes cruzados, palabras cambiadas y lapsus gloriosos.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Reto del día</span><span><span class="badge" id="lenBadge"></span> <span class="badge">5 intentos</span></span></div>
+<p class="question">Completa la frase de Rodrigo:</p><p class="phrase" id="phrase"></p>
+<div class="grid" id="grid" aria-label="Intentos"></div>
+<div class="message" id="message" aria-live="polite">Escribe la palabra que falta.</div>
+<div class="keyboard" id="keyboard" aria-label="Teclado en pantalla"></div>
+<div class="legend"><span><i class="dot" style="background:var(--green)"></i>Letra y posición correctas</span><span><i class="dot" style="background:var(--blue)"></i>Letra en otra posición</span><span><i class="dot" style="background:var(--gray)"></i>No aparece</span></div>
+<div class="hint">Las tildes no cuentan (la Ñ sí). Solo valen palabras reales. ¡Ojo con las palabras duplicadas!</div>
+<div id="result"><div id="resultTitle"></div><div class="resultword" id="resultWord"></div><p class="note" id="resultDetail"></p><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próximo reto en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mis estadísticas</button></div>
+</section>
+<div class="bottom">Un reto por fecha, igual para todos los que abran esta versión del juego.<br>Hecho para reírse de los cruces de frases, no de los errores.</div>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>Rodrigo cruza refranes y frases hechas. Adivina la <b>palabra que falta</b> en su versión. Tienes <b>5 intentos</b>.</p>
+<ul><li>Escribe una palabra con el número de letras indicado y pulsa <b>ENVIAR</b>.</li><li>Puedes tocar una casilla para escribir en esa posición.</li><li>Solo valen palabras reales. Las tildes no cuentan, pero la Ñ es una letra distinta de la N.</li></ul>
+<p>Después de cada intento, las casillas cambian de color:</p>
+<div class="ex"><div class="tile green">R</div><div class="tile">E</div><div class="tile">F</div><div class="tile">R</div><div class="tile">A</div></div><p>Verde: la letra está y en su sitio.</p>
+<div class="ex"><div class="tile">C</div><div class="tile blue">A</div><div class="tile">S</div><div class="tile">A</div><div class="tile">S</div></div><p>Azul: la letra está, pero en otra posición.</p>
+<div class="ex"><div class="tile">L</div><div class="tile">E</div><div class="tile gray">M</div><div class="tile">A</div><div class="tile">S</div></div><p>Gris: la letra no aparece.</p>
+<p>Hay un reto nuevo cada día a las 2:00 de la madrugada (hora peninsular). Si recargas la página, tu partida sigue donde la dejaste.</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tus estadísticas</h2><div class="stats" id="statsNums"></div><p style="margin:0 0 8px;font-weight:700;color:var(--ink)">Intentos para acertar</p><div class="dist" id="statsDist"></div><p style="font-size:12px;margin-top:14px">Se guardan en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+let VALID=null,LEN=0,numeroReto=0;
+let guesses=[],guessStates=[],finished=false,keyboardStatus={},shareText='';
+let cur=[],sel=0,submitting=false;
+const grid=document.getElementById('grid'),message=document.getElementById('message');
+function normalize(s){return s.normalize('NFD').replace(/n\u0303/gi,'ñ').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ]/g,'')}
+const keyRows=['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'];
+function buildGrid(){grid.innerHTML='';for(let r=0;r<5;r++){const row=document.createElement('div');row.className='row';for(let c=0;c<LEN;c++){const tile=document.createElement('div');tile.className='tile';tile.id=`tile-${r}-${c}`;tile.onclick=()=>selectCell(c);row.appendChild(tile)}grid.appendChild(row)}}
+function buildKeyboard(){const kb=document.getElementById('keyboard');kb.innerHTML='';keyRows.forEach((letters,ri)=>{const row=document.createElement('div');row.className='keyrow';if(ri===2){const enter=document.createElement('button');enter.type='button';enter.className='key wide';enter.textContent='ENVIAR';enter.onclick=()=>{submitGuess();enter.blur()};row.appendChild(enter)}[...letters].forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=ch;b.id='key-'+ch;b.onclick=()=>{addLetter(ch);b.blur()};row.appendChild(b)});if(ri===2){const del=document.createElement('button');del.type='button';del.className='key wide';del.textContent='BORRAR';del.onclick=()=>{delLetter();del.blur()};row.appendChild(del)}kb.appendChild(row)})}
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+const PASO=SIN_ANIM?0:150; // ms entre casilla y casilla al descubrir colores
+function paintGuess(guess,row,states,animar=false){
+  [...guess].forEach((ch,i)=>{const tile=document.getElementById(`tile-${row}-${i}`);tile.textContent=ch;tile.classList.remove('sel','active','filled');
+    if(animar&&PASO){setTimeout(()=>{tile.classList.add('flip');setTimeout(()=>tile.classList.add(states[i]),150)},i*PASO)}else tile.classList.add(states[i])});
+  const pintarTeclado=()=>{const rank={gray:1,blue:2,green:3};
+    [...guess].forEach((ch,i)=>{const old=keyboardStatus[ch];if(!old||rank[states[i]]>rank[old])keyboardStatus[ch]=states[i]});
+    Object.entries(keyboardStatus).forEach(([ch,st])=>{const key=document.getElementById('key-'+ch);if(key)key.className='key '+st})};
+  if(animar&&PASO)setTimeout(pintarTeclado,guess.length*PASO+150);else pintarTeclado();
+}
+function sacudir(){const row=grid.children[guesses.length];if(!row||SIN_ANIM)return;row.classList.remove('shake');void row.offsetWidth;row.classList.add('shake')}
+function latido(c){const t=document.getElementById(`tile-${guesses.length}-${c}`);if(!t||SIN_ANIM)return;t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')}
+function finish(won,r,enVivo=false){finished=true;document.getElementById('result').style.display='block';document.getElementById('resultTitle').textContent=won?'¡Has descifrado a Rodrigo!':'¡Se acabaron los intentos!';document.getElementById('resultWord').textContent=r.answer;{const hueco=document.querySelector('#phrase .blank');if(hueco){hueco.textContent=r.answer;hueco.classList.add('resuelta');if(!won)hueco.classList.add('fallada')}}document.getElementById('resultDetail').textContent=r.note;
+  const tema=temaActual(),fondo=tema?tema.icono:'⬛';
+  shareText=`¿Qué diría Rodrigo aquí? #${numeroReto} ${won?'🎉':'😅'} ${won?guesses.length:'X'}/5\n`+guessStates.map(g=>g.map(s=>s==='green'?'🟩':s==='blue'?'🟦':fondo).join('')).join('\n');
+  message.textContent=won?'¡Correcto! Has encontrado su palabra.':'La respuesta era '+r.answer+'.';
+  guardarResultado(won,guesses.length);iniciarCuenta();
+  if(enVivo){if(won)confeti();setTimeout(()=>abrir('mStats'),won&&!SIN_ANIM?1800:900)}
+}
+function renderCurrent(){if(finished)return;const r=guesses.length;for(let c=0;c<LEN;c++){const t=document.getElementById(`tile-${r}-${c}`);t.textContent=cur[c]||'';t.classList.toggle('filled',!!cur[c]);t.classList.toggle('sel',c===sel);t.classList.add('active')}}
+/* Pulsar cualquier casilla elige esa columna en la fila que toca rellenar. */
+function selectCell(c){if(finished||submitting||!LEN)return;sel=c;renderCurrent()}
+function nextEmpty(from){for(let i=from;i<LEN;i++)if(!cur[i])return i;for(let i=0;i<from;i++)if(!cur[i])return i;return -1}
+function addLetter(ch){if(finished||submitting||!LEN)return;cur[sel]=ch;const escrita=sel;setTimeout(()=>latido(escrita));const n=nextEmpty(sel+1);sel=n>=0?n:Math.min(sel+1,LEN-1);renderCurrent()}
+function delLetter(){if(finished||submitting||!LEN)return;if(cur[sel])cur[sel]='';else if(sel>0){sel--;cur[sel]=''}renderCurrent()}
+function moveSel(d){if(finished||submitting||!LEN)return;sel=Math.max(0,Math.min(LEN-1,sel+d));renderCurrent()}
+async function submitGuess(){
+  if(finished||submitting||!LEN)return;
+  const guess=cur.map(x=>x||'').join('');
+  if(guess.length!==LEN||cur.some(x=>!x)){message.textContent=`Necesitas escribir ${LEN} letras.`;sacudir();return}
+  submitting=true;
+  await dictReady;
+  let r;
+  try{
+    const res=await fetch('/api/intento',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({guess,attempt:guesses.length+1,numero:numeroReto})});
+    if(res.status===409){message.textContent='El reto ha cambiado. Recarga la página para ver el de hoy.';submitting=false;return}
+    if(res.status===403){message.textContent='Ya has jugado el reto de hoy. Recarga la página para ver tu resultado.';submitting=false;return}
+    if(!res.ok)throw new Error('http '+res.status);
+    r=await res.json();
+  }catch(e){message.textContent='No se pudo comprobar la palabra. Revisa tu conexión e inténtalo de nuevo.';submitting=false;return}
+  if(r.invalid){message.textContent=`«${guess}» no es una palabra válida. Prueba con otra.`;sacudir();submitting=false;return}
+  const row=guesses.length;guesses.push(guess);guessStates.push(r.states);paintGuess(guess,row,r.states,true);cur=Array(LEN).fill('');sel=0;
+  await espera(LEN*PASO+(PASO?200:0));submitting=false;
+  if(r.correct)finish(true,r,true);else if(r.finished)finish(false,r,true);else{message.textContent=`No es esa. Te quedan ${5-guesses.length} intentos.`;renderCurrent()}
+}
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.modal.open'))return;if(e.key==='Enter'){e.preventDefault();submitGuess()}else if(e.key==='Backspace'){e.preventDefault();delLetter()}else if(e.key==='ArrowLeft'){e.preventDefault();moveSel(-1)}else if(e.key==='ArrowRight'){e.preventDefault();moveSel(1)}else if(e.key.length===1){const ch=normalize(e.key);if(ch.length===1){e.preventDefault();addLetter(ch)}}});
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+document.getElementById('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+document.getElementById('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=document.getElementById('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+document.getElementById('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());document.getElementById('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+/* Diccionario: solo se aceptan palabras reales. Se descarga solo la lista de palabras con la longitud del reto de hoy. Si no se puede cargar, el juego sigue sin validar. */
+let dictReady=Promise.resolve();
+async function cargarDiccionario(len){
+  try{
+    const res=await fetch('dict/'+len+'.txt');
+    if(!res.ok)return;
+    VALID=new Set((await res.text()).split('\n'));
+  }catch(e){VALID=null}
+}
+/* TEMAS FESTIVOS: en estas fechas (hora de Madrid) las casillas vacías muestran un icono.
+   desde/hasta = [mes, día], ambos incluidos. Para probar uno fuera de fecha: añade ?tema=calabazas (o navidad, verano) a la dirección. */
+const TEMAS=[
+  {nombre:'calabazas',icono:'🎃',desde:[10,20],hasta:[11,5]},
+  {nombre:'navidad',icono:'🎄',desde:[12,1],hasta:[1,6]},
+  {nombre:'verano',icono:'☀️',desde:[8,1],hasta:[8,31]},
+];
+function temaActual(ahora=new Date()){
+  const forzado=new URLSearchParams(location.search).get('tema');
+  if(forzado)return TEMAS.find(t=>t.nombre===forzado)||null;
+  const [m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',month:'2-digit',day:'2-digit'}).format(ahora).split('-').map(Number);
+  const hoy=m*100+d;
+  return TEMAS.find(t=>{const a=t.desde[0]*100+t.desde[1],b=t.hasta[0]*100+t.hasta[1];return a<=b?(hoy>=a&&hoy<=b):(hoy>=a||hoy<=b)})||null;
+}
+function aplicarTema(){const t=temaActual();if(!t)return;document.documentElement.style.setProperty('--icono',JSON.stringify(t.icono));document.body.classList.add('fest')}
+aplicarTema();
+/* ESTADÍSTICAS: se guardan en el navegador, un registro por número de reto. */
+function leerStats(){try{return JSON.parse(localStorage.getItem('rc_stats'))||{}}catch(e){return {}}}
+function guardarResultado(won,intentos){try{const st=leerStats();if(!st[numeroReto]){st[numeroReto]={w:won,a:intentos};localStorage.setItem('rc_stats',JSON.stringify(st))}}catch(e){}}
+function calcularStats(){
+  const st=leerStats(),nums=Object.keys(st).map(Number).sort((a,b)=>a-b);
+  const jugadas=nums.length,ganadas=nums.filter(n=>st[n].w).length,dist=[0,0,0,0,0];
+  nums.forEach(n=>{if(st[n].w&&st[n].a>=1&&st[n].a<=5)dist[st[n].a-1]++});
+  let mejor=0,run=0,prev=null;nums.forEach(n=>{run=(st[n].w&&prev!==null&&n===prev+1&&st[prev].w)?run+1:(st[n].w?1:0);mejor=Math.max(mejor,run);prev=n});
+  let actual=0,n=st[numeroReto]?numeroReto:numeroReto-1;while(st[n]&&st[n].w){actual++;n--}
+  return {jugadas,pct:jugadas?Math.round(ganadas*100/jugadas):0,actual,mejor,dist,hoy:st[numeroReto]};
+}
+function pintarStats(){const s=calcularStats();
+  document.getElementById('statsNums').innerHTML=[[s.jugadas,'Jugadas'],[s.pct,'% aciertos'],[s.actual,'Racha actual'],[s.mejor,'Mejor racha']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  const max=Math.max(1,...s.dist);
+  document.getElementById('statsDist').innerHTML=s.dist.map((v,i)=>`<div class="drow"><i>${i+1}</i><div class="dbar${s.hoy&&s.hoy.w&&s.hoy.a===i+1?' hoy':''}" style="width:${Math.max(8,v/max*100)}%">${v}</div></div>`).join('');
+}
+/* VENTANAS */
+function abrir(id){if(id==='mStats')pintarStats();document.getElementById(id).classList.add('open')}
+function cerrar(m){m.classList.remove('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))cerrar(m)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(cerrar)},true);
+document.getElementById('btnAyuda').onclick=()=>abrir('mAyuda');
+document.getElementById('btnStats').onclick=()=>abrir('mStats');
+document.getElementById('btnStats2').onclick=()=>abrir('mStats');
+try{if(!localStorage.getItem('rc_visto')){abrir('mAyuda');localStorage.setItem('rc_visto','1')}}catch(e){}
+/* CUENTA ATRÁS hasta las 2:00 (hora peninsular), cuando cambia el reto. */
+let cuentaTimer=null;
+const HORA_CAMBIO=2; // los retos cambian a las 2:00 (hora peninsular)
+function segundosHastaMedianoche(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=document.getElementById('cuenta');const tic=()=>{const t=segundosHastaMedianoche();if(t>=86400-2&&finished){el.textContent='¡Ya hay reto nuevo! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+/* CONFETI al acertar */
+function confeti(){if(SIN_ANIM)return;const cv=document.getElementById('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#7658d6','#43a66b','#3984e8','#f2b84b','#e8577a'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+async function init(){
+  message.textContent='Cargando el reto de hoy…';
+  try{
+    const res=await fetch('/api/reto',{cache:'no-store'});
+    if(!res.ok)throw new Error('http '+res.status);
+    const d=await res.json();
+    LEN=d.length;numeroReto=d.numero;dictReady=cargarDiccionario(LEN);
+    document.getElementById('lenBadge').textContent=LEN+' letras';
+    document.getElementById('dayLabel').textContent='Reto del día · '+String(numeroReto).padStart(3,'0');
+    document.getElementById('phrase').innerHTML=d.phrase;
+    message.textContent=`Escribe la palabra que falta: ${LEN} letras.`;
+    cur=Array(LEN).fill('');sel=0;buildGrid();buildKeyboard();
+    /* Recupera lo que este jugador ya ha intentado hoy (lo guarda el servidor). */
+    (d.intentos||[]).forEach((it,i)=>{guesses.push(it.guess);guessStates.push(it.states);paintGuess(it.guess,i,it.states)});
+    if(d.finished)finish(d.correct,d);
+    else{renderCurrent();if(guesses.length)message.textContent=`Sigues donde lo dejaste. Te quedan ${5-guesses.length} intentos.`}
+  }catch(e){message.textContent='No se pudo cargar el reto de hoy. Recarga la página en unos segundos.'}
+}
+init();
+</script><script src="/menu.js" defer></script>
+</body></html>

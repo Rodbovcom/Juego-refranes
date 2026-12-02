@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A espada y refrán</title>
+<meta name="description" content="Un duelo de insultos contra Rodrigo: tres asaltos para dar con la réplica perfecta.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="A espada y refrán">
+<meta property="og:description" content="Un duelo de insultos contra Rodrigo: tres asaltos para dar con la réplica perfecta.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/duelo">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-duelo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--red:#e2556b;--gray:#7c8497;--card:#fff;--accent:#7658d6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;--suelo:#e9e2d4;--bocadillo:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;--suelo:#3a3428;--bocadillo:#262a38;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,600px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer}button:disabled{cursor:default}
+.marcador{display:flex;justify-content:center;gap:8px;margin:12px 0 4px;font-size:20px}
+/* Escenario */
+.arena{position:relative;height:200px;margin-top:6px;overflow:hidden;border-radius:12px;background:linear-gradient(var(--card) 70%,var(--suelo) 70%)}
+.esgrimista{position:absolute;bottom:14px;width:96px;transition:transform .6s ease}
+.esgrimista svg{width:100%;height:auto;display:block}
+#yo{left:6%}#rival{right:6%}#rival svg{transform:scaleX(-1)}
+.nombre{text-align:center;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ataca-yo{animation:atacaYo .5s ease}.ataca-rival{animation:atacaRival .5s ease}
+@keyframes atacaYo{50%{translate:22px 0}}@keyframes atacaRival{50%{translate:-22px 0}}
+body.fest .arena::before{content:var(--icono);position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:30px;opacity:.85}
+.chispa{position:absolute;left:50%;bottom:95px;font-size:30px;transform:translateX(-50%) scale(0);opacity:0}.chispa.ver{animation:chispa .5s ease}
+@keyframes chispa{50%{transform:translateX(-50%) scale(1.2);opacity:1}100%{transform:translateX(-50%) scale(.6);opacity:0}}
+/* Bocadillos */
+.bocadillo{background:var(--bocadillo);border:2px solid var(--ink);border-radius:14px;padding:10px 13px;font-size:15px;font-weight:700;line-height:1.35;position:relative;margin-top:12px}
+.bocadillo.rival{margin-right:24px}.bocadillo.rival:after{content:"";position:absolute;right:28px;top:-10px;border:8px solid transparent;border-bottom-color:var(--ink);border-top:0}
+.bocadillo.yo{margin-left:24px;display:none}.bocadillo.yo:after{content:"";position:absolute;left:28px;top:-10px;border:8px solid transparent;border-bottom-color:var(--ink);border-top:0}
+.bocadillo small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:3px}
+/* Temporizador y opciones */
+.reloj{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-weight:800;font-variant-numeric:tabular-nums}.barra{flex:1;height:10px;background:var(--key);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;width:100%;background:var(--green);border-radius:99px}
+.reloj.prisa{color:var(--red)}.reloj.prisa .barra i{background:var(--red)}
+.opciones{display:grid;gap:8px}.op{background:var(--key);color:var(--ink);text-align:left;font-weight:650;line-height:1.35;padding:12px 14px}.op:hover:not(:disabled){outline:2px solid var(--accent)}
+.op:disabled:not(.bien):not(.mal):not(.apagada){opacity:.55}
+.op.bien{background:var(--green);color:#fff}.op.mal{background:var(--red);color:#fff}.op.apagada{opacity:.45}
+.message{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:10px 0 0}
+#result{display:none;text-align:center;margin-top:14px}#resultTitle{font-size:22px;font-weight:850}.note{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0}
+.resumen{text-align:left;display:grid;gap:8px;margin:14px 0}.resumen div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.4}.resumen b{display:block;margin-bottom:3px}.resumen .ok{color:var(--green)}.resumen .ko{color:var(--red)}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.wa{background:#1f9d55}.tg{background:#229ed9}.alt{background:var(--key);color:var(--ink)}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.stats b{display:block;font-size:26px}.stats span{font-size:11px;color:var(--muted)}
+.dist{display:grid;gap:5px}.drow{display:flex;align-items:center;gap:6px;font-size:13px}.drow i{font-style:normal;width:40px;text-align:right}.dbar{background:var(--gray);color:#fff;padding:2px 7px;border-radius:4px;text-align:right;min-width:24px;font-weight:700}.dbar.hoy{background:var(--green)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.esgrimista{transition:none}.ataca-yo,.ataca-rival,.chispa.ver{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Estadísticas">📊</button></div><div class="logo">El duelo diario</div><h1>A espada y refrán</h1><div class="subtitle">Aquí no gana el que mejor maneja la espada, sino la lengua.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Duelo del día</span><span class="badge">3 asaltos · 19 s</span></div>
+<div class="marcador" id="marcador" aria-label="Marcador"></div>
+<div class="arena" aria-hidden="true">
+  <div class="esgrimista" id="yo"><svg viewBox="0 0 100 120"><g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none" style="color:#3984e8"><circle cx="32" cy="22" r="11" fill="#fbe3c8" stroke="#20243a" stroke-width="3"/><path d="M20 14 h24 l-4 -8 h-16z" fill="#3984e8" stroke="#20243a" stroke-width="2"/><circle cx="29" cy="21" r="1.4" fill="#20243a" stroke="none"/><circle cx="36" cy="21" r="1.4" fill="#20243a" stroke="none"/><path id="bocaYo" d="M28 27 h8" stroke="#20243a" stroke-width="2"/><ellipse id="gotaYo" cx="42" cy="17" rx="1.8" ry="2.8" fill="#7cc4ff" stroke="none" style="display:none"/><line x1="32" y1="34" x2="32" y2="72"/><line x1="32" y1="44" x2="56" y2="50"/><line x1="32" y1="46" x2="14" y2="36"/><line x1="32" y1="72" x2="18" y2="104"/><line x1="32" y1="72" x2="50" y2="104"/></g><line x1="56" y1="50" x2="98" y2="38" stroke="#9aa1b6" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="50" r="4" fill="#d4a017"/></svg><div class="nombre">Tú</div></div>
+  <div class="esgrimista" id="rival"><svg viewBox="0 0 100 120"><g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none" style="color:#e2556b"><circle cx="32" cy="22" r="11" fill="#fbe3c8" stroke="#20243a" stroke-width="3"/><path d="M14 13 q18 -16 36 0 z" fill="#20243a" stroke="#20243a" stroke-width="2"/><circle cx="28" cy="20" r="1.4" fill="#20243a" stroke="none"/><circle cx="35" cy="20" r="1.4" fill="#20243a" stroke="none"/><path d="M25 25.5 q7 4 14 0" stroke="#20243a" stroke-width="3"/><path id="bocaRival" d="M29 29.5 h6" stroke="#20243a" stroke-width="2"/><ellipse id="gotaRival" cx="22" cy="16" rx="1.8" ry="2.8" fill="#7cc4ff" stroke="none" style="display:none"/><line x1="32" y1="34" x2="32" y2="72"/><line x1="32" y1="44" x2="56" y2="50"/><line x1="32" y1="46" x2="14" y2="36"/><line x1="32" y1="72" x2="18" y2="104"/><line x1="32" y1="72" x2="50" y2="104"/></g><line x1="56" y1="50" x2="98" y2="38" stroke="#9aa1b6" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="50" r="4" fill="#d4a017"/></svg><div class="nombre">Rodrigo</div></div>
+  <div class="chispa" id="chispa">✨</div>
+</div>
+<div class="bocadillo rival" id="bocRival"><small>Rodrigo</small><span id="insulto">Preparando el duelo…</span></div>
+<div class="bocadillo yo" id="bocYo"><small>Tú</small><span id="replica"></span></div>
+<div id="juego">
+  <div class="reloj" id="reloj"><span>⏳</span><div class="barra"><i id="barra"></i></div><span id="segundos">19</span></div>
+  <div class="opciones" id="opciones"></div>
+</div>
+<div class="message" id="message" aria-live="polite"></div>
+<div id="result"><div id="resultTitle"></div><p class="note" id="resultTexto"></p><div class="resumen" id="resumen"></div><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próximo duelo en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mis estadísticas</button></div>
+</section>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>Rodrigo te reta a un duelo, pero aquí las estocadas son <b>insultos</b> y la defensa, <b>la réplica perfecta</b>.</p>
+<ul><li>Son <b>3 asaltos</b>. En cada uno, Rodrigo te suelta un insulto, casi siempre con refrán.</li>
+<li>Elige entre <b>4 réplicas</b>. Todas suenan ingeniosas, pero solo una encaja con ese insulto.</li>
+<li>Tienes <b>19 segundos</b>. Si se acaba el tiempo, te quedas sin palabras y pierdes el asalto.</li>
+<li>Cada asalto que ganas, Rodrigo retrocede. Cada uno que pierdes, retrocedes tú.</li></ul>
+<p>Resultado: 3 aciertos, victoria total; 2, victoria a medias; 1, derrota a medias; 0, derrota total.</p>
+<p>Hay un duelo nuevo cada día a las 2:00 de la madrugada (hora peninsular). Recargar no reinicia el reloj.</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tus estadísticas</h2><div class="stats" id="statsNums"></div><p style="margin:0 0 8px;font-weight:700;color:var(--ink)">Asaltos ganados</p><div class="dist" id="statsDist"></div><p style="font-size:12px;margin-top:14px">Cuentan como duelos ganados los de 2 o 3 aciertos. Se guardan en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAUSA=2200;
+const RESULTADOS={
+  3:['¡Victoria total!','Rodrigo envaina la espada, te hace una reverencia y se va a pedirse un manchado.'],
+  2:['Victoria a medias','Le has ganado, aunque Rodrigo se marcha murmurando refranes por lo bajo.'],
+  1:['Derrota a medias','Rodrigo se lleva el duelo, pero le has hecho sudar el bigote.'],
+  0:['Derrota total','Rodrigo ni se ha despeinado. Vuelve mañana con la lengua más afilada.'],
+};
+const message=$('message');
+let estado=null,enviando=false,reloj=null,finReloj=0,shareText='';
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function marcador(){
+  const marcas=estado.rondas.map(r=>r.acierto?'✅':r.elegida<0?'⌛':'❌');
+  while(marcas.length<estado.total)marcas.push('⚪');
+  $('marcador').textContent=marcas.join(' ');
+  const ventaja=estado.rondas.reduce((v,r)=>v+(r.acierto?1:-1),0);
+  const paso=ventaja*11;
+  const sonrisa='M28 26 q4 3.5 8 0',enfado='M28 28.5 q4 -3.5 8 0',seria='M28 27 h8';
+  $('bocaYo').setAttribute('d',ventaja>0?sonrisa:ventaja<0?enfado:seria);$('gotaYo').style.display=ventaja<0?'':'none';
+  $('bocaRival').setAttribute('d',ventaja<0?'M29 29 q3 2.5 6 0':ventaja>0?'M29 31 q3 -2.5 6 0':'M29 29.5 h6');$('gotaRival').style.display=ventaja>0?'':'none';
+  $('yo').style.transform=`translateX(${paso}%)`;$('rival').style.transform=`translateX(${paso}%)`;
+}
+function choque(ganaYo){
+  if(SIN_ANIM)return;
+  const a=ganaYo?$('yo'):$('rival'),cl=ganaYo?'ataca-yo':'ataca-rival';
+  a.classList.remove(cl);void a.offsetWidth;a.classList.add(cl);
+  const c=$('chispa');c.classList.remove('ver');void c.offsetWidth;c.classList.add('ver');
+}
+
+let escrituraTimer=null;
+function mostrarRonda(espera=0){
+  const r=estado.actual;
+  $('bocYo').style.display='none';
+  $('juego').style.display='';
+  const ops=$('opciones');ops.innerHTML='';
+  r.opciones.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='op';b.textContent=t;b.disabled=true;b.onclick=()=>responder(i);ops.appendChild(b)});
+  message.textContent=`Asalto ${r.ronda+1} de ${estado.total}`;
+  $('segundos').textContent=Math.ceil(r.restante);$('barra').style.width=(r.restante/estado.limite*100)+'%';$('reloj').classList.remove('prisa');
+  const listo=()=>{$('insulto').textContent=r.insulto;[...ops.children].forEach(b=>b.disabled=false);arrancarReloj(r.restante)};
+  if(escrituraTimer)clearInterval(escrituraTimer);
+  if(espera<=0||SIN_ANIM){if(espera>0)setTimeout(listo,espera);else listo();return}
+  const total=r.insulto.length,t0=performance.now();$('insulto').textContent='';
+  escrituraTimer=setInterval(()=>{const k=Math.min(total,Math.ceil((performance.now()-t0)/espera*total));$('insulto').textContent=r.insulto.slice(0,k);if(k>=total){clearInterval(escrituraTimer);escrituraTimer=null;listo()}},30);
+}
+function arrancarReloj(segundos){
+  pararReloj();finReloj=performance.now()+segundos*1000;
+  const tic=()=>{const quedan=Math.max(0,(finReloj-performance.now())/1000);
+    $('segundos').textContent=Math.ceil(quedan);$('barra').style.width=(quedan/estado.limite*100)+'%';
+    $('reloj').classList.toggle('prisa',quedan<=5);
+    if(quedan<=0){pararReloj();responder(-1)}};
+  tic();reloj=setInterval(tic,100);
+}
+function pararReloj(){if(reloj){clearInterval(reloj);reloj=null}}
+
+async function responder(i){
+  if(enviando||!estado||estado.finished)return;
+  enviando=true;pararReloj();
+  const botones=[...$('opciones').children];botones.forEach(b=>b.disabled=true);
+  try{
+    const res=await fetch('/api/duelo/respuesta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero,ronda:estado.actual.ronda,opcion:i})});
+    const r=await res.json();
+    if(res.status===409&&r.numero===undefined){message.textContent='El duelo ha cambiado. Recarga la página para ver el de hoy.';return}
+    if(!res.ok&&!r.rondas){message.textContent=r.error||'No se ha podido enviar. Recarga la página.';return}
+    if(!res.ok){estado=r;pintarTodo();return}
+    botones.forEach((b,k)=>{if(k===r.correcta)b.classList.add('bien');else if(k===r.elegida)b.classList.add('mal');else b.classList.add('apagada')});
+    $('bocYo').style.display='block';
+    $('replica').textContent=r.elegida>=0?botones[r.elegida].textContent:'…';
+    message.textContent=r.acierto?'¡Touché! Rodrigo retrocede.':r.fueraDeTiempo||r.elegida<0?'¡Te has quedado sin palabras!':'Mala réplica. Rodrigo te hace retroceder.';
+    estado=r;choque(r.acierto);marcador();
+    setTimeout(()=>{if(estado.finished)finalizar(true);else mostrarRonda(estado.actual.espera-PAUSA)},PAUSA);
+  }catch(e){message.textContent='No se ha podido enviar. Revisa la conexión y recarga la página.'}
+  finally{enviando=false}
+}
+
+function finalizar(enVivo){
+  pararReloj();$('juego').style.display='none';$('bocYo').style.display='none';
+  const [titulo,texto]=RESULTADOS[estado.aciertos];
+  $('insulto').textContent=estado.aciertos>=2?'¡Está bien, está bien! Me rindo.':'¡Ja! A refranes no me gana nadie.';
+  $('result').style.display='block';$('resultTitle').textContent=titulo;$('resultTexto').textContent=texto;message.textContent='';
+  $('resumen').innerHTML=estado.rondas.map((r,i)=>`<div><b>Asalto ${i+1}: ${esc(r.insulto)}</b>${r.acierto?`<span class="ok">✅ ${esc(r.opciones[r.correcta])}</span>`:`<span class="ko">${r.elegida<0?'⌛ Sin respuesta':'❌ '+esc(r.opciones[r.elegida])}</span><br>Lo bueno era: <i>${esc(r.opciones[r.correcta])}</i>`}</div>`).join('');
+  shareText=`A espada y refrán #${estado.numero} ⚔️ ${estado.aciertos}/${estado.total}\n`+estado.rondas.map(r=>r.acierto?'✅':r.elegida<0?'⌛':'❌').join('')+` ${titulo}`;
+  guardarResultado();iniciarCuenta();
+  if(enVivo){if(estado.aciertos>=2)confeti();setTimeout(()=>abrirModal('mStats'),estado.aciertos>=2&&!SIN_ANIM?1800:900)}
+}
+function pintarTodo(){
+  $('dayLabel').textContent='Duelo #'+estado.numero;marcador();
+  if(estado.finished)finalizar(false);else mostrarRonda(estado.actual.espera);
+}
+
+/* ESTADÍSTICAS */
+function leerStats(){try{return JSON.parse(localStorage.getItem('ed_stats'))||{}}catch(e){return {}}}
+function guardarResultado(){try{const s=leerStats();if(!s[estado.numero]){s[estado.numero]={a:estado.aciertos};localStorage.setItem('ed_stats',JSON.stringify(s))}}catch(e){}}
+function pintarStats(){
+  const s=leerStats(),nums=Object.keys(s).map(Number).sort((a,b)=>a-b),gana=n=>s[n]&&s[n].a>=2,hoyN=estado?estado.numero:0;
+  const jug=nums.length,gan=nums.filter(gana).length,dist=[0,0,0,0];nums.forEach(n=>{const a=s[n].a;if(a>=0&&a<=3)dist[3-a]++});
+  let mejor=0,run=0,prev=null;nums.forEach(n=>{run=gana(n)?((prev!==null&&n===prev+1&&gana(prev))?run+1:1):0;mejor=Math.max(mejor,run);prev=n});
+  let actual=0,n=s[hoyN]?hoyN:hoyN-1;while(gana(n)){actual++;n--}
+  $('statsNums').innerHTML=[[jug,'Duelos'],[jug?Math.round(gan*100/jug):0,'% ganados'],[actual,'Racha actual'],[mejor,'Mejor racha']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  const max=Math.max(1,...dist),hoy=s[hoyN];
+  $('statsDist').innerHTML=dist.map((v,i)=>`<div class="drow"><i>${3-i}/3</i><div class="dbar${hoy&&hoy.a===3-i?' hoy':''}" style="width:${Math.max(8,v/max*100)}%">${v}</div></div>`).join('');
+}
+
+/* VENTANAS (el reloj no se para: abrir la ayuda en mitad de un asalto cuesta tiempo) */
+function abrirModal(id){if(id==='mStats')pintarStats();$(id).classList.add('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>abrirModal('mAyuda');$('btnStats').onclick=()=>abrirModal('mStats');$('btnStats2').onclick=()=>abrirModal('mStats');
+let primeraVez=false;try{primeraVez=!localStorage.getItem('ed_visto')}catch(e){}
+
+/* COMPARTIR */
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+$('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+$('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+
+/* CUENTA ATRÁS */
+let cuentaTimer=null;
+const HORA_CAMBIO=2; // los retos cambian a las 2:00 (hora peninsular)
+function segundosHastaMedianoche(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=$('cuenta');const tic=()=>{const t=segundosHastaMedianoche();if(t>=86400-2){el.textContent='¡Ya hay duelo nuevo! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* CONFETI */
+function confeti(){if(SIN_ANIM)return;const cv=$('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#7658d6','#43a66b','#3984e8','#f2b84b','#e8577a'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+
+/* ARRANQUE. La primera vez se enseña la ayuda ANTES de pedir el duelo, para que el reloj no corra mientras se lee. */
+async function empezar(){
+  try{
+    const res=await fetch('/api/duelo/reto',{cache:'no-store'});
+    if(!res.ok)throw new Error();
+    estado=await res.json();pintarTodo();
+    if(!estado.finished&&estado.rondas.length)message.textContent=`Sigues en el asalto ${estado.actual.ronda+1}. ¡El reloj no se ha parado!`;
+  }catch(e){message.textContent='No se ha podido cargar el duelo. Recarga la página.'}
+}
+if(primeraVez){
+  abrirModal('mAyuda');try{localStorage.setItem('ed_visto','1')}catch(e){}
+  $('insulto').textContent='Cierra la ayuda cuando estés listo… y en guardia.';
+  let empezado=false;const arrancar=()=>{if(!empezado&&!$('mAyuda').classList.contains('open')){empezado=true;empezar()}};
+  $('mAyuda').addEventListener('click',()=>setTimeout(arrancar));document.addEventListener('keydown',()=>setTimeout(arrancar));
+}else empezar();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

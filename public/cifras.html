@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cifras</title>
+<meta name="description" content="Seis números, cuatro operaciones y un minuto para llegar a la cifra exacta. Un reto nuevo cada día.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cifras">
+<meta property="og:description" content="Seis números, cuatro operaciones y un minuto para llegar a la cifra exacta. Un reto nuevo cada día.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/cifras">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-cifras.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--red:#e2556b;--gray:#7c8497;--card:#fff;--accent:#7658d6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;--oro:#d4a017;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,560px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 8px 24px var(--shadow);position:relative}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.alt{background:var(--key);color:var(--ink)}
+#portada{text-align:center;padding:10px 0 4px}#portada p{color:var(--muted);font-size:14px;line-height:1.5;margin:10px 0}.empezar{font-size:18px;padding:16px 34px;margin-top:8px}
+.objetivo{text-align:center;margin:12px 0 2px}.objetivo small{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.1em}.objetivo b{font-size:clamp(46px,14vw,64px);font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.reloj{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font-weight:800;font-variant-numeric:tabular-nums}.barra{flex:1;height:10px;background:var(--key);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;width:100%;background:var(--green);border-radius:99px}
+.reloj.prisa{color:var(--red)}.reloj.prisa .barra i{background:var(--red)}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.num{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;font-size:clamp(22px,6.5vw,28px);font-weight:850;padding:14px 0;font-variant-numeric:tabular-nums}
+.num.nuevo{border-color:var(--accent);background:var(--badgebg);color:var(--badgeink)}.num.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.num.aparece{animation:aparece .3s ease}@keyframes aparece{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.operadores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.oper{font-size:26px;font-weight:900;padding:10px 0;background:var(--key);color:var(--ink)}.oper.sel{background:var(--accent);color:#fff}
+.expresion{text-align:center;min-height:30px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted)}
+.mejor{text-align:center;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}.mejor b{color:var(--ink)}
+.pasos{display:grid;gap:4px;margin:10px 0 0;font-variant-numeric:tabular-nums}.pasos div{text-align:center;font-size:14px;font-weight:700;color:var(--muted)}
+.acciones{display:flex;gap:8px;justify-content:center;margin:12px 0 0}
+.message{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:10px 0 0}
+/* Mensajes de Rodrigo: aparecen arriba sin tapar los números ni bloquear nada */
+.pique{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);max-width:min(92vw,460px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;box-shadow:0 8px 24px #0004;transition:transform .35s ease;pointer-events:none;z-index:15;text-align:center}
+.pique.ver{transform:translate(-50%,0)}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#result{display:none;text-align:center;margin-top:10px}#resultTitle{font-size:22px;font-weight:850}.note{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0}.solucion{font-size:17px;font-weight:800;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.wa{background:#1f9d55}.tg{background:#229ed9}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.stats b{display:block;font-size:24px}.stats span{font-size:11px;color:var(--muted)}
+.dist{display:grid;gap:5px}.drow{display:flex;align-items:center;gap:6px;font-size:13px}.drow i{font-style:normal;width:62px;text-align:right}.dbar{background:var(--gray);color:#fff;padding:2px 7px;border-radius:4px;text-align:right;min-width:24px;font-weight:700}.dbar.hoy{background:var(--green)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.num.aparece,.shake{animation:none}.pique{transition:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Estadísticas">📊</button></div><div class="logo">El reto contrarreloj</div><h1>Cifras</h1><div class="subtitle">Seis números, cuatro operaciones y un minuto para llegar al objetivo.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Cifras del día</span><span class="badge">6 números · 1 minuto</span></div>
+<div id="portada">
+  <p>Como en el concurso de toda la vida: combina los números con sumas, restas, multiplicaciones y divisiones hasta llegar a la cifra exacta… o lo más cerca posible.</p>
+  <p>Los números de hoy se descubren al pulsar <b>Empezar</b>, y en ese momento arranca el reloj.</p>
+  <button type="button" class="empezar" id="btnEmpezar" disabled>Empezar</button>
+</div>
+<div id="juego" hidden>
+  <div class="objetivo"><small>Objetivo</small><b id="objetivo">000</b></div>
+  <div class="reloj" id="reloj"><span>⏱️</span><div class="barra"><i id="barra"></i></div><span id="segundos">60</span></div>
+  <div class="numeros" id="numeros"></div>
+  <div class="operadores" id="operadores"></div>
+  <div class="expresion" id="expresion" aria-live="polite"></div>
+  <div class="mejor" id="mejor"></div>
+  <div class="pasos" id="pasos"></div>
+  <div class="message" id="message"></div>
+  <div class="acciones"><button type="button" class="alt" id="btnDeshacer">↩ Deshacer</button><button type="button" id="btnPlantarse">✋ Me planto</button></div>
+</div>
+<div id="result"><div id="resultTitle"></div><p class="note" id="resultTexto"></p><div class="pasos" id="resultPasos"></div><p class="note" style="margin-top:12px">Una forma de sacarlo exacto:</p><div class="solucion" id="solucion"></div><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próximas cifras en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mis estadísticas</button></div>
+</section>
+</main>
+<div class="pique" id="pique" role="status" aria-live="polite"></div>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>Tienes <b>seis números</b> y un <b>objetivo</b>. En <b>un minuto</b>, combínalos para llegar a él.</p>
+<ul><li>Toca un número, luego una operación (+ − × ÷) y después otro número. El resultado aparece como un número nuevo que puedes seguir usando.</li>
+<li>Cada número se usa una sola vez. No hace falta usarlos todos.</li>
+<li>Solo valen resultados enteros y positivos: nada de decimales ni negativos.</li>
+<li><b>↩ Deshacer</b> quita la última operación. <b>✋ Me planto</b> termina con el número más cercano que hayas conseguido.</li>
+<li>Si llegas al número exacto, la partida termina sola y cuenta tu tiempo.</li></ul>
+<p>Todos los días hay solución exacta. Recargar no para el reloj. Cifras nuevas a las 2:00 de la madrugada (hora peninsular).</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tus estadísticas</h2><div class="stats" id="statsNums"></div><p style="margin:0 0 8px;font-weight:700;color:var(--ink)">Distancia al objetivo</p><div class="dist" id="statsDist"></div><p style="font-size:12px;margin-top:14px">Se guardan en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OPS=[['+','+'],['-','−'],['*','×'],['/','÷']];
+const PIQUES=[
+  'Date prisa, Rodrigo lo habría hecho ya dos veces.',
+  'Rodrigo ya lo ha sacado y se ha ido a por un café.',
+  'Rodrigo lo resolvió ayer en un semáforo en rojo.',
+  'Esto en el concurso ya habría pasado a publicidad.',
+  'Rodrigo dice que con el 7 sale seguro. Rodrigo miente.',
+  'Tic, tac… Rodrigo ya ha ido y vuelto del bar.',
+  'Rodrigo lo ha hecho con los dedos de los pies.',
+  'Si sigues así, Rodrigo te va a cobrar la consulta.',
+  'Más rápido, que se enfría la tortilla.',
+  'Rodrigo ya lo tiene y se ha puesto a silbar.',
+];
+const message=$('message');
+let estado=null,selA=null,selOp=null,enviando=false,reloj=null,finReloj=0,piquesHechos=new Set(),ordenPiques=[],ultimaLong=0,shareText='';
+
+function pintar(){
+  $('dayLabel').textContent='Cifras #'+estado.numero;
+  if(!estado.empezado){$('portada').hidden=false;$('juego').hidden=true;$('btnEmpezar').disabled=false;return}
+  $('portada').hidden=true;if(estado.finished){$('juego').hidden=true;return}
+  $('juego').hidden=false;$('objetivo').textContent=estado.objetivo;
+  const cont=$('numeros');cont.innerHTML='';
+  estado.lista.forEach((x,i)=>{if(x.usado)return;const b=document.createElement('button');b.type='button';b.className='num'+(i>=6?' nuevo':'')+(i===selA?' sel':'')+(i>=6&&i===estado.lista.length-1&&estado.lista.length>ultimaLong?' aparece':'');
+    b.textContent=x.v;b.setAttribute('aria-label','Número '+x.v);b.onclick=()=>tocarNumero(i);cont.appendChild(b)});
+  ultimaLong=estado.lista.length;
+  const ops=$('operadores');ops.innerHTML='';
+  OPS.forEach(([o,s])=>{const b=document.createElement('button');b.type='button';b.className='oper'+(o===selOp?' sel':'');b.textContent=s;b.setAttribute('aria-label',{'+':'sumar','-':'restar','*':'multiplicar','/':'dividir'}[o]);b.onclick=()=>tocarOp(o);ops.appendChild(b)});
+  const sim=OPS.find(x=>x[0]===selOp);
+  $('expresion').textContent=selA===null?'Elige un número':`${estado.lista[selA].v} ${sim?sim[1]:'…'} ${sim?'…':''}`;
+  $('mejor').innerHTML=`Más cerca: <b>${estado.mejor}</b> (a ${estado.distancia} del objetivo)`;
+  $('pasos').innerHTML=estado.pasos.map(p=>`<div>${p}</div>`).join('');
+  $('btnDeshacer').disabled=!estado.pasos.length||enviando;
+}
+function tocarNumero(i){
+  if(enviando||estado.finished)return;
+  if(selA===null||selOp===null){selA=selA===i?null:i;pintar();return}
+  if(i===selA){selA=null;selOp=null;pintar();return}
+  operar(selA,selOp,i);
+}
+function tocarOp(o){if(enviando||estado.finished)return;if(selA===null){message.textContent='Primero elige un número.';return}selOp=selOp===o?null:o;pintar()}
+function sacudir(){if(SIN_ANIM)return;const e=$('numeros');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+
+async function llamar(ruta,cuerpo={}){
+  enviando=true;
+  try{const res=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero,...cuerpo})});const r=await res.json();
+    if(res.status===409&&r.numero===undefined){message.textContent='El reto ha cambiado. Recarga la página.';return null}
+    if(r.empezado!==undefined)estado=r;
+    if(!res.ok){message.textContent=r.error||'No se ha podido completar.';sacudir();return null}
+    return r}
+  catch(e){message.textContent='No se ha podido completar. Revisa la conexión.';return null}
+  finally{enviando=false;if(estado.finished){pararReloj();finalizar(true)}else if(estado.empezado)pintar()}
+}
+async function operar(a,o,b){
+  const x=estado.lista[a].v,y=estado.lista[b].v;
+  if(o==='-'&&x-y<=0){message.textContent='Restando así sale cero o negativo. Prueba al revés.';selOp=null;selA=null;sacudir();pintar();return}
+  if(o==='/'&&x%y!==0){message.textContent=`${x} entre ${y} no da exacto.`;selOp=null;selA=null;sacudir();pintar();return}
+  selA=null;selOp=null;message.textContent='';
+  const r=await llamar('/api/cifras/op',{a,op:o,b});
+  if(r&&!r.finished){const ult=r.lista[r.lista.length-1].v;message.textContent=ult===r.objetivo?'':(Math.abs(ult-r.objetivo)<=5?`¡${ult}! Estás muy cerca.`:'')}
+}
+
+/* RELOJ y piques de Rodrigo cada 10 segundos (no paran nada) */
+function arrancarReloj(seg){
+  pararReloj();finReloj=performance.now()+seg*1000;
+  if(!ordenPiques.length){ordenPiques=[...PIQUES].sort(()=>Math.random()-.5)}
+  const tic=async()=>{const q=Math.max(0,(finReloj-performance.now())/1000),pasado=estado.limite-q;
+    $('segundos').textContent=Math.ceil(q);$('barra').style.width=(q/estado.limite*100)+'%';$('reloj').classList.toggle('prisa',q<=10);
+    for(const marca of [10,20,30,40,50])if(pasado>=marca&&pasado<marca+1.5&&!piquesHechos.has(marca)){piquesHechos.add(marca);pique(marca===50?'¡Diez segundos! Rodrigo ya lo está celebrando.':ordenPiques[piquesHechos.size-1])}
+    if(q<=0){pararReloj();await esperarFin()}};
+  tic();reloj=setInterval(tic,100);
+}
+function pararReloj(){if(reloj){clearInterval(reloj);reloj=null}}
+let piqueTimer=null;
+function pique(texto){const p=$('pique');p.textContent=texto;p.classList.add('ver');clearTimeout(piqueTimer);piqueTimer=setTimeout(()=>p.classList.remove('ver'),3200)}
+async function esperarFin(){
+  for(let i=0;i<6;i++){try{const res=await fetch('/api/cifras/reto',{cache:'no-store'});const r=await res.json();estado=r;if(r.finished){finalizar(true);return}}catch(e){}await new Promise(r=>setTimeout(r,700))}
+  message.textContent='Se ha acabado el tiempo. Recarga la página para ver tu resultado.';
+}
+
+async function empezar(){
+  $('btnEmpezar').disabled=true;
+  try{const res=await fetch('/api/cifras/empezar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero})});const r=await res.json();
+    if(!res.ok){$('btnEmpezar').disabled=false;return}estado=r;pintar();arrancarReloj(estado.restante)}
+  catch(e){$('btnEmpezar').disabled=false}
+}
+
+function finalizar(enVivo){
+  if(!estado||!estado.finished||$('result').style.display==='block')return;
+  pararReloj();$('pique').classList.remove('ver');$('juego').hidden=true;$('portada').hidden=true;$('result').style.display='block';
+  const s=estado.segundos!==undefined?String(estado.segundos).replace('.',','):null;
+  if(estado.exacto){$('resultTitle').textContent=estado.segundos<=20?'¡Exacto y volando!':'¡Exacto!';$('resultTexto').textContent=`Has llegado a ${estado.objetivo} en ${s} segundos.`}
+  else{$('resultTitle').textContent=estado.distancia<=5?'¡Casi!':estado.distancia<=10?'Cerca':'Hoy no ha habido suerte';$('resultTexto').textContent=`Objetivo ${estado.objetivo}. Lo más cerca que has llegado: ${estado.mejor} (a ${estado.distancia}).`}
+  $('resultPasos').innerHTML=estado.pasos.map(p=>`<div>${p}</div>`).join('');
+  $('solucion').textContent=`${estado.solucion} = ${estado.objetivo}`;
+  shareText=`Cifras #${estado.numero} 🔢\n`+(estado.exacto?`🎯 ¡Exacto! en ${s} s · ${estado.pasos.length} operaciones`:`📏 A ${estado.distancia} del objetivo`);
+  guardarResultado();iniciarCuenta();
+  if(enVivo){if(estado.exacto)confeti();setTimeout(()=>abrirModal('mStats'),estado.exacto&&!SIN_ANIM?1800:900)}
+}
+
+/* ESTADÍSTICAS */
+function leerStats(){try{return JSON.parse(localStorage.getItem('ci_stats'))||{}}catch(e){return {}}}
+function guardarResultado(){try{const st=leerStats();if(!st[estado.numero]){st[estado.numero]={x:estado.exacto,d:estado.distancia,s:estado.segundos??null};localStorage.setItem('ci_stats',JSON.stringify(st))}}catch(e){}}
+function pintarStats(){
+  const st=leerStats(),nums=Object.keys(st).map(Number).sort((a,b)=>a-b),hoyN=estado?estado.numero:0,jug=nums.length,ex=nums.filter(n=>st[n].x),dist=[0,0,0,0];
+  nums.forEach(n=>{const d=st[n].d;dist[d===0?0:d<=5?1:d<=10?2:3]++});
+  let mejor=0,run=0,prev=null;nums.forEach(n=>{run=st[n].x?((prev!==null&&n===prev+1&&st[prev].x)?run+1:1):0;mejor=Math.max(mejor,run);prev=n});
+  let actual=0,n=st[hoyN]?hoyN:hoyN-1;while(st[n]&&st[n].x){actual++;n--}
+  const t=ex.map(n=>st[n].s).filter(x=>x!==null),rec=t.length?String(Math.min(...t)).replace('.',',')+' s':'—';
+  $('statsNums').innerHTML=[[jug,'Jugadas'],[jug?Math.round(ex.length*100/jug):0,'% exactas'],[actual,'Racha'],[rec,'Récord']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const max=Math.max(1,...dist),hoy=st[hoyN],et=['Exacto','1 a 5','6 a 10','Más de 10'],k=hoy?(hoy.d===0?0:hoy.d<=5?1:hoy.d<=10?2:3):-1;
+  $('statsDist').innerHTML=dist.map((v,i)=>`<div class="drow"><i>${et[i]}</i><div class="dbar${i===k?' hoy':''}" style="width:${Math.max(8,v/max*100)}%">${v}</div></div>`).join('');
+}
+
+/* VENTANAS Y BOTONES */
+function abrirModal(id){if(id==='mStats')pintarStats();$(id).classList.add('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>abrirModal('mAyuda');$('btnStats').onclick=()=>abrirModal('mStats');$('btnStats2').onclick=()=>abrirModal('mStats');
+$('btnEmpezar').onclick=empezar;
+$('btnDeshacer').onclick=async()=>{selA=null;selOp=null;const r=await llamar('/api/cifras/deshacer');if(r)message.textContent='Operación deshecha.'};
+$('btnPlantarse').onclick=async()=>{if(confirm('¿Te plantas con '+estado.mejor+'?'))await llamar('/api/cifras/plantarse')};
+try{if(!localStorage.getItem('ci_visto')){abrirModal('mAyuda');localStorage.setItem('ci_visto','1')}}catch(e){}
+
+/* COMPARTIR */
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+$('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+$('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+
+/* CUENTA ATRÁS hasta las 2:00 (hora peninsular) */
+let cuentaTimer=null;
+const HORA_CAMBIO=2;
+function segundosHastaCambio(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=$('cuenta');const tic=()=>{const t=segundosHastaCambio();if(t>=86400-2){el.textContent='¡Ya hay cifras nuevas! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* CONFETI */
+function confeti(){if(SIN_ANIM)return;const cv=$('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#7658d6','#43a66b','#3984e8','#f2b84b','#e8577a'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+
+/* ARRANQUE */
+(async function init(){
+  try{const res=await fetch('/api/cifras/reto',{cache:'no-store'});if(!res.ok)throw new Error();
+    estado=await res.json();pintar();
+    if(estado.finished)finalizar(false);
+    else if(estado.empezado){message.textContent='¡El reloj sigue corriendo!';const pasado=estado.limite-estado.restante;[10,20,30,40,50].forEach(m=>{if(pasado>=m)piquesHechos.add(m)});arrancarReloj(estado.restante)}
+  }catch(e){message.textContent='No se ha podido cargar el reto. Recarga la página.';$('portada').hidden=false}
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

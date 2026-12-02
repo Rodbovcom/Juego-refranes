@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La escalera</title>
+<meta name="description" content="De una palabra a otra cambiando una letra cada vez, y con solo un minuto. Una escalera nueva cada día.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="La escalera">
+<meta property="og:description" content="De una palabra a otra cambiando una letra cada vez, y con solo un minuto. Una escalera nueva cada día.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/escalera">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-escalera.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--red:#e2556b;--gray:#7c8497;--card:#fff;--accent:#7658d6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;--tile:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;--tile:#1b1e29;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,560px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.alt{background:var(--key);color:var(--ink)}
+/* Inicio */
+#portada{text-align:center;padding:10px 0 4px}#portada p{color:var(--muted);font-size:14px;line-height:1.5;margin:10px 0}.empezar{font-size:18px;padding:16px 34px;margin-top:8px}
+.ejemplo{display:inline-flex;gap:6px;align-items:center;font-weight:800;letter-spacing:.06em;color:var(--ink);margin:6px 0}.ejemplo span{color:var(--muted)}
+/* Juego */
+.objetivo{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 4px;font-size:22px;font-weight:850;letter-spacing:.08em}.objetivo span{color:var(--muted);font-size:18px}
+.par{text-align:center;font-size:13px;color:var(--muted);font-weight:700}
+.reloj{display:flex;align-items:center;gap:10px;margin:12px 0;font-weight:800;font-variant-numeric:tabular-nums}.barra{flex:1;height:10px;background:var(--key);border-radius:99px;overflow:hidden}.barra i{display:block;height:100%;width:100%;background:var(--green);border-radius:99px}
+.reloj.prisa{color:var(--red)}.reloj.prisa .barra i{background:var(--red)}
+.escalera{display:flex;flex-direction:column;align-items:center;gap:5px;margin:6px 0}
+.fila{display:flex;gap:6px;align-items:center}.fila .n{width:22px;text-align:right;font-size:11px;color:var(--muted);font-weight:700;margin-right:4px}
+.t{width:clamp(44px,13vw,54px);height:clamp(44px,13vw,54px);border:2px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6vw,26px);font-weight:850;background:var(--tile);color:var(--ink)}
+.t.cambio{background:var(--badgebg);border-color:var(--accent);color:var(--badgeink)}
+.fila.entrada .t{cursor:pointer;border-style:dashed}.fila.entrada .t.sel{border-style:solid;border-color:var(--accent);box-shadow:0 0 0 3px #7658d62e}.fila.entrada .t.editada{background:var(--badgebg)}
+.fila.meta .t{background:transparent;border-color:var(--gray);color:var(--muted)}.fila.meta .t.ok{background:var(--green);border-color:var(--green);color:#fff}
+.fila.nueva .t{animation:sube .3s ease}@keyframes sube{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.flecha{color:var(--muted);font-size:12px;line-height:1}
+.message{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:10px 0 0}
+.acciones{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.keyboard{display:grid;gap:6px;margin-top:8px}.keyrow{display:flex;justify-content:center;gap:5px}
+.key{min-width:0;flex:1;max-width:42px;padding:13px 0;background:var(--key);color:var(--ink);font-size:15px;font-weight:850}.key.wide{max-width:72px;flex:1.6;font-size:12px}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* Final */
+#result{display:none;text-align:center;margin-top:10px}#resultTitle{font-size:22px;font-weight:850}.note{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0}
+.optimo{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:center;align-items:center;font-weight:800;letter-spacing:.05em;margin:8px 0 4px}.optimo b{background:var(--badgebg);color:var(--badgeink);padding:4px 8px;border-radius:8px}.optimo span{color:var(--muted)}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.wa{background:#1f9d55}.tg{background:#229ed9}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.stats b{display:block;font-size:24px}.stats span{font-size:11px;color:var(--muted)}
+.dist{display:grid;gap:5px}.drow{display:flex;align-items:center;gap:6px;font-size:13px}.drow i{font-style:normal;width:48px;text-align:right}.dbar{background:var(--gray);color:#fff;padding:2px 7px;border-radius:4px;text-align:right;min-width:24px;font-weight:700}.dbar.hoy{background:var(--green)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.fila.nueva .t,.shake{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Estadísticas">📊</button></div><div class="logo">El reto contrarreloj</div><h1>La escalera</h1><div class="subtitle">De una palabra a otra cambiando una letra cada vez. Tienes un minuto.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Escalera del día</span><span class="badge">4 letras · 1 minuto</span></div>
+<div id="portada">
+  <p>Ejemplo:</p>
+  <div class="ejemplo">GATO <span>→</span> PATO <span>→</span> PASO <span>→</span> PESO</div>
+  <p>Las palabras de hoy se descubren al pulsar <b>Empezar</b>, y en ese momento arranca el reloj.</p>
+  <button type="button" class="empezar" id="btnEmpezar" disabled>Empezar</button>
+</div>
+<div id="juego" hidden>
+  <div class="objetivo"><span id="objInicio"></span><span>→</span><span id="objFin" style="color:var(--ink);font-size:22px"></span></div>
+  <div class="par" id="par"></div>
+  <div class="reloj" id="reloj"><span>⏱️</span><div class="barra"><i id="barra"></i></div><span id="segundos">60</span></div>
+  <div class="escalera" id="escalera" aria-live="polite"></div>
+  <div class="message" id="message"></div>
+  <div class="acciones"><button type="button" class="alt" id="btnDeshacer">↩ Deshacer</button><button type="button" class="alt" id="btnPista">💡 Pista (−10 s)</button></div>
+  <div class="keyboard" id="keyboard"></div>
+</div>
+<div id="result"><div id="resultTitle"></div><p class="note" id="resultTexto"></p><p class="note" style="margin-top:10px">El camino más corto era:</p><div class="optimo" id="optimo"></div><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próxima escalera en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mis estadísticas</button></div>
+</section>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>Tienes que llegar de una palabra a otra en <b>menos de un minuto</b>, cambiando <b>una sola letra</b> en cada paso y sin moverlas de sitio. Cada paso tiene que ser una palabra que exista.</p>
+<p>Ejemplo: GATO → PATO → PASO → PESO → PESA → MESA.</p>
+<ul><li>Toca la casilla de la letra que quieres cambiar y después la letra nueva. Pulsa <b>ENVIAR</b>.</li>
+<li>Abajo ves la palabra de destino: sus letras se ponen en verde cuando ya coinciden con las tuyas.</li>
+<li><b>↩ Deshacer</b> quita el último paso, sin penalización.</li>
+<li><b>💡 Pista</b> pone por ti el siguiente paso del camino más corto, pero te quita 10 segundos.</li>
+<li>El «par» es el número mínimo de pasos posible. Intenta igualarlo.</li></ul>
+<p>Las palabras de cada día se descubren al pulsar «Empezar». Recargar no para el reloj. Escalera nueva a las 2:00 de la madrugada (hora peninsular).</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tus estadísticas</h2><div class="stats" id="statsNums"></div><p style="margin:0 0 8px;font-weight:700;color:var(--ink)">Pasos respecto al par</p><div class="dist" id="statsDist"></div><p style="font-size:12px;margin-top:14px">Se guardan en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FILAS=['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'];
+const message=$('message');
+let estado=null,cand=[],sel=null,enviando=false,reloj=null,finReloj=0,shareText='',ultimaLongitud=0;
+
+function letra(ch){return ch.normalize('NFD').replace(/n\u0303/gi,'ñ').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ]/g,'')}
+const ultima=()=>estado.pasos.length?estado.pasos[estado.pasos.length-1]:estado.inicio;
+
+function filaHtml(palabra,{clase='',n='',prev=null,meta=false,entrada=false}={}){
+  const ref=ultima();
+  return `<div class="fila ${clase}"><span class="n">${n}</span>${[...palabra].map((ch,i)=>{
+    let c='t';
+    if(prev&&prev[i]!==ch)c+=' cambio';
+    if(meta&&ref[i]===ch)c+=' ok';
+    if(entrada){if(i===sel)c+=' sel';if(ch!==ref[i])c+=' editada'}
+    return `<div class="${c}"${entrada?` data-i="${i}" role="button" aria-label="Letra ${i+1}: ${ch}"`:''}>${ch}</div>`}).join('')}</div>`;
+}
+function pintar(){
+  $('dayLabel').textContent='Escalera #'+estado.numero;
+  if(!estado.empezado){$('portada').hidden=false;$('juego').hidden=true;$('btnEmpezar').disabled=false;return}
+  $('portada').hidden=true;
+  if(estado.finished){$('juego').hidden=true;return}
+  $('juego').hidden=false;
+  $('objInicio').textContent=estado.inicio;$('objFin').textContent=estado.fin;
+  $('par').textContent=`Par: ${estado.par} pasos · llevas ${estado.pasos.length}`;
+  const palabras=[estado.inicio,...estado.pasos];
+  let html=palabras.map((p,k)=>filaHtml(p,{n:k?k:'',prev:k?palabras[k-1]:null,clase:k===palabras.length-1&&palabras.length>ultimaLongitud&&k?'nueva':''})).join('<div class="flecha">↓</div>');
+  html+='<div class="flecha">↓</div>'+filaHtml(cand.join(''),{clase:'entrada',entrada:true,n:'?'});
+  html+='<div class="flecha">⋮</div>'+filaHtml(estado.fin,{clase:'meta',meta:true,n:'🏁'});
+  $('escalera').innerHTML=html;ultimaLongitud=palabras.length;
+  $('escalera').querySelectorAll('.fila.entrada .t').forEach(t=>t.onclick=()=>{sel=Number(t.dataset.i);pintar()});
+  $('btnDeshacer').disabled=!estado.pasos.length||enviando;
+  $('btnPista').disabled=enviando||estado.restante<=estado.pistaSegundos;
+}
+function reiniciarCandidata(){cand=[...ultima()]}
+function sacudir(){if(SIN_ANIM)return;const e=$('escalera').querySelector('.entrada');if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+
+function teclear(ch){
+  if(!estado||!estado.empezado||estado.finished||enviando)return;
+  if(sel===null){message.textContent='Primero toca la casilla de la letra que quieres cambiar.';sacudir();return}
+  const ref=ultima();
+  // Solo se puede cambiar una letra: si ya había otra cambiada, se restaura.
+  cand=[...ref];cand[sel]=ch;message.textContent='';pintar();
+}
+function borrar(){if(!estado||estado.finished)return;reiniciarCandidata();message.textContent='';pintar()}
+
+async function llamar(ruta,cuerpo={}){
+  enviando=true;pintarSiJuego();
+  try{const res=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero,...cuerpo})});const r=await res.json();
+    if(res.status===409&&r.numero===undefined){message.textContent='La escalera ha cambiado. Recarga la página.';return null}
+    if(r.empezado!==undefined){estado=r}
+    if(!res.ok){message.textContent=r.error||'No se ha podido completar.';sacudir();return null}
+    return r}
+  catch(e){message.textContent='No se ha podido completar. Revisa la conexión.';return null}
+  finally{enviando=false;despuesDeEstado()}
+}
+function pintarSiJuego(){if(estado&&estado.empezado&&!estado.finished)pintar()}
+function despuesDeEstado(){
+  if(!estado)return;
+  if(estado.finished){pararReloj();finalizar(true);return}
+  if(estado.empezado){arrancarReloj(estado.restante);pintar()}
+}
+
+async function enviar(){
+  if(!estado||estado.finished||enviando)return;
+  const palabra=cand.join(''),ref=ultima();
+  if(palabra===ref){message.textContent='Cambia una letra antes de enviar.';sacudir();return}
+  const r=await llamar('/api/escalera/paso',{palabra});
+  if(!r){reiniciarCandidata();pintarSiJuego();return}
+  reiniciarCandidata();
+  if(!r.finished)message.textContent=palabra===estado.fin?'':`${palabra} ✓`;
+  pintarSiJuego();
+}
+async function deshacer(){const r=await llamar('/api/escalera/deshacer');if(r){reiniciarCandidata();message.textContent='Un paso atrás.';pintarSiJuego()}}
+async function pista(){const r=await llamar('/api/escalera/pista');if(r){reiniciarCandidata();if(!r.finished)message.textContent=`💡 Siguiente paso: ${r.pista} (−10 s)`;pintarSiJuego()}}
+async function empezar(){
+  $('btnEmpezar').disabled=true;
+  try{const res=await fetch('/api/escalera/empezar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero})});const r=await res.json();
+    if(!res.ok){message.textContent=r.error||'No se ha podido empezar.';$('btnEmpezar').disabled=false;return}
+    estado=r;reiniciarCandidata();sel=null;message.textContent='Toca la letra que quieres cambiar.';despuesDeEstado()}
+  catch(e){$('btnEmpezar').disabled=false}
+}
+
+/* RELOJ (el de verdad lo lleva el servidor; este solo lo enseña) */
+function arrancarReloj(seg){
+  pararReloj();finReloj=performance.now()+seg*1000;
+  const tic=async()=>{const q=Math.max(0,(finReloj-performance.now())/1000);
+    $('segundos').textContent=Math.ceil(q);$('barra').style.width=(q/estado.limite*100)+'%';$('reloj').classList.toggle('prisa',q<=10);
+    if(q<=0){pararReloj();await esperarFin()}};
+  tic();reloj=setInterval(tic,100);
+}
+function pararReloj(){if(reloj){clearInterval(reloj);reloj=null}}
+async function esperarFin(){
+  // El servidor da un pequeño margen por la red: pregunta hasta que confirme el final.
+  for(let i=0;i<6;i++){
+    try{const res=await fetch('/api/escalera/reto',{cache:'no-store'});const r=await res.json();estado=r;if(r.finished){finalizar(true);return}}catch(e){}
+    await new Promise(r=>setTimeout(r,700));
+  }
+  message.textContent='Se ha acabado el tiempo. Recarga la página para ver tu resultado.';
+}
+
+function finalizar(enVivo){
+  if(!estado||!estado.finished||$('result').style.display==='block')return;
+  pararReloj();$('juego').hidden=true;$('portada').hidden=true;$('result').style.display='block';message.textContent='';
+  const pasos=estado.pasos.length;
+  if(estado.ganado){
+    const dif=pasos-estado.par;
+    $('resultTitle').textContent=dif===0?(estado.pistas?'¡En el par!':'¡Escalera perfecta!'):dif===1?'¡Conseguido, a un paso del par!':'¡Has llegado!';
+    $('resultTexto').textContent=`${estado.inicio} → ${estado.fin} en ${pasos} pasos (par ${estado.par}) y ${String(estado.segundos).replace('.',',')} s${estado.pistas?`, con ${estado.pistas} ${estado.pistas===1?'pista':'pistas'} (+${estado.pistas*estado.pistaSegundos} s)`:''}.`;
+  }else{
+    $('resultTitle').textContent='¡Se acabó el tiempo!';
+    $('resultTexto').textContent=`Ibas de ${estado.inicio} a ${estado.fin}${estado.faltaban?` y te faltaban ${estado.faltaban} ${estado.faltaban===1?'paso':'pasos'}`:''}.`;
+  }
+  $('optimo').innerHTML=estado.camino.map(p=>`<b>${p}</b>`).join('<span>→</span>');
+  const barras=estado.ganado?Array.from({length:pasos},(_,i)=>i<estado.par?'🟩':'🟨').join(''):'⏱️';
+  shareText=`La escalera #${estado.numero} 🪜\n${estado.ganado?`${barras} ${pasos} pasos (par ${estado.par}) · ${String(estado.segundos).replace('.',',')} s${estado.pistas?' · 💡'.repeat(1)+estado.pistas:''}`:`⏱️ Se me acabó el minuto${estado.faltaban?` a ${estado.faltaban} ${estado.faltaban===1?'paso':'pasos'}`:''}`}`;
+  guardarResultado();iniciarCuenta();
+  if(enVivo){if(estado.ganado)confeti();setTimeout(()=>abrirModal('mStats'),estado.ganado&&!SIN_ANIM?1800:900)}
+}
+
+/* ESTADÍSTICAS */
+function leerStats(){try{return JSON.parse(localStorage.getItem('es_stats'))||{}}catch(e){return {}}}
+function guardarResultado(){try{const s=leerStats();if(!s[estado.numero]){s[estado.numero]={w:estado.ganado,p:estado.pasos.length,par:estado.par,s:estado.segundos||null};localStorage.setItem('es_stats',JSON.stringify(s))}}catch(e){}}
+function pintarStats(){
+  const s=leerStats(),nums=Object.keys(s).map(Number).sort((a,b)=>a-b),hoyN=estado?estado.numero:0,jug=nums.length,gan=nums.filter(n=>s[n].w),dist=[0,0,0,0];
+  gan.forEach(n=>{const d=Math.max(0,s[n].p-s[n].par);dist[Math.min(3,d)]++});
+  let mejor=0,run=0,prev=null;nums.forEach(n=>{run=s[n].w?((prev!==null&&n===prev+1&&s[prev].w)?run+1:1):0;mejor=Math.max(mejor,run);prev=n});
+  let actual=0,n=s[hoyN]?hoyN:hoyN-1;while(s[n]&&s[n].w){actual++;n--}
+  const tiempos=gan.map(n=>s[n].s).filter(x=>x),record=tiempos.length?String(Math.min(...tiempos)).replace('.',',')+' s':'—';
+  $('statsNums').innerHTML=[[jug,'Jugadas'],[jug?Math.round(gan.length*100/jug):0,'% a tiempo'],[actual,'Racha'],[record,'Récord']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  const max=Math.max(1,...dist),hoy=s[hoyN],et=['Par','+1','+2','+3 o más'];
+  $('statsDist').innerHTML=dist.map((v,i)=>`<div class="drow"><i>${et[i]}</i><div class="dbar${hoy&&hoy.w&&Math.min(3,Math.max(0,hoy.p-hoy.par))===i?' hoy':''}" style="width:${Math.max(8,v/max*100)}%">${v}</div></div>`).join('');
+}
+
+/* TECLADO */
+function construirTeclado(){
+  const kb=$('keyboard');kb.innerHTML='';
+  FILAS.forEach((f,ri)=>{const row=document.createElement('div');row.className='keyrow';
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='key wide';b.textContent='ENVIAR';b.onclick=()=>{enviar();b.blur()};row.appendChild(b)}
+    [...f].forEach(ch=>{const b=document.createElement('button');b.type='button';b.className='key';b.textContent=ch;b.onclick=()=>{teclear(ch);b.blur()};row.appendChild(b)});
+    if(ri===2){const b=document.createElement('button');b.type='button';b.className='key wide';b.textContent='BORRAR';b.onclick=()=>{borrar();b.blur()};row.appendChild(b)}
+    kb.appendChild(row)});
+}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('.modal.open')||!estado||!estado.empezado||estado.finished)return;
+  if(e.key==='Enter'){e.preventDefault();enviar()}
+  else if(e.key==='Backspace'){e.preventDefault();borrar()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();sel=sel===null?0:Math.max(0,sel-1);pintar()}
+  else if(e.key==='ArrowRight'){e.preventDefault();sel=sel===null?0:Math.min(3,sel+1);pintar()}
+  else if(['1','2','3','4'].includes(e.key)){sel=Number(e.key)-1;pintar()}
+  else if(e.key.length===1){const ch=letra(e.key);if(ch.length===1){e.preventDefault();teclear(ch)}}
+});
+
+/* VENTANAS Y BOTONES (el reloj no se para con las ventanas abiertas) */
+function abrirModal(id){if(id==='mStats')pintarStats();$(id).classList.add('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>abrirModal('mAyuda');$('btnStats').onclick=()=>abrirModal('mStats');$('btnStats2').onclick=()=>abrirModal('mStats');
+$('btnEmpezar').onclick=empezar;$('btnDeshacer').onclick=deshacer;$('btnPista').onclick=pista;
+try{if(!localStorage.getItem('es_visto')){abrirModal('mAyuda');localStorage.setItem('es_visto','1')}}catch(e){}
+
+/* COMPARTIR */
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+$('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+$('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+
+/* CUENTA ATRÁS */
+let cuentaTimer=null;
+const HORA_CAMBIO=2; // los retos cambian a las 2:00 (hora peninsular)
+function segundosHastaMedianoche(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=$('cuenta');const tic=()=>{const t=segundosHastaMedianoche();if(t>=86400-2){el.textContent='¡Ya hay escalera nueva! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* CONFETI */
+function confeti(){if(SIN_ANIM)return;const cv=$('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#7658d6','#43a66b','#3984e8','#f2b84b','#e8577a'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+
+/* ARRANQUE */
+construirTeclado();
+(async function init(){
+  try{const res=await fetch('/api/escalera/reto',{cache:'no-store'});if(!res.ok)throw new Error();
+    estado=await res.json();
+    if(estado.empezado&&!estado.finished){reiniciarCandidata();message.textContent='¡El reloj sigue corriendo!'}
+    pintar();if(estado.finished)finalizar(false);else if(estado.empezado)arrancarReloj(estado.restante);
+  }catch(e){message.textContent='No se ha podido cargar la escalera. Recarga la página.';$('portada').hidden=false}
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

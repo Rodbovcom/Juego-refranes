@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El chousco</title>
+<meta name="description" content="El rosco de Rodrigo: cinco letras, cinco definiciones y dos minutos. Un chousco nuevo cada día.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="El chousco">
+<meta property="og:description" content="El rosco de Rodrigo: cinco letras, cinco definiciones y dos minutos. Un chousco nuevo cada día.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/chousco">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-chousco.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--red:#e2556b;--yellow:#e6b93d;--gray:#7c8497;--card:#fff;--accent:#7658d6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,560px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.alt{background:var(--key);color:var(--ink)}
+#portada{text-align:center;padding:10px 0 4px}#portada p{color:var(--muted);font-size:14px;line-height:1.5;margin:10px 0}.empezar{font-size:18px;padding:16px 34px;margin-top:8px}
+.puntuacion{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px;text-align:center}.puntuacion b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.puntuacion span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.puntuacion .prisa b{color:var(--red)}
+/* Rosco con Rodrigo en el centro */
+.rosco{position:relative;width:min(100%,300px);margin:6px auto 0}
+.rosco svg{width:100%;height:auto;display:block}
+.letra circle{transition:fill .25s}.letra text{font-weight:900;font-size:26px;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.letra.actual circle{stroke:var(--ink);stroke-width:4}
+#brazo{transition:transform .4s cubic-bezier(.5,1.6,.5,1)}
+.bocadillo{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%) scale(.6);opacity:0;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:14px;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .25s,opacity .25s;pointer-events:none;z-index:5}
+.bocadillo:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.bocadillo.ver{opacity:1;transform:translate(-50%,-100%) scale(1)}
+/* Tarjeta de la pregunta */
+.pregunta{border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.empieza{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.1em}.empieza b{font-size:20px;color:var(--accent)}
+.nivel{float:right;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;letter-spacing:.06em}.nivel.n1{background:#43a66b22;color:var(--green)}.nivel.n2{background:#e6b93d33;color:#a07800}.nivel.n3{background:#e2556b22;color:var(--red)}
+.definicion{font-size:17px;line-height:1.45;font-weight:650;margin:6px 0 10px}
+.patron{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}.patron span{width:30px;height:36px;border-radius:7px;background:var(--key);display:flex;align-items:center;justify-content:center;font-weight:850}.patron span.dada{background:var(--yellow);color:#2b2205}
+.respuesta{display:flex;gap:8px}.respuesta input{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:12px;font-size:16px;text-transform:uppercase;background:var(--card);color:var(--ink)}.respuesta input:focus{outline:none;border-color:var(--accent)}
+.acciones{display:flex;gap:8px;margin-top:8px}.acciones button{flex:1;padding:11px 8px;font-size:13px}.pasa{background:var(--blue)}
+.message{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:10px 0 0}
+.terminar{display:block;margin:10px auto 0;background:transparent;color:var(--muted);font-size:13px;text-decoration:underline;padding:6px}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* Final */
+#result{display:none;text-align:center;margin-top:12px}#resultTitle{font-size:22px;font-weight:850}.note{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0}
+.resumen{display:grid;gap:6px;text-align:left;margin:12px 0}.resumen div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.35}
+.resumen i{font-style:normal;flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}.resumen em{margin-left:auto;font-style:normal;font-weight:850;white-space:nowrap}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.wa{background:#1f9d55}.tg{background:#229ed9}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:16px}.stats b{display:block;font-size:24px}.stats span{font-size:11px;color:var(--muted)}
+.dist{display:grid;gap:5px}.drow{display:flex;align-items:center;gap:6px;font-size:13px}.drow i{font-style:normal;width:56px;text-align:right}.dbar{background:var(--gray);color:#fff;padding:2px 7px;border-radius:4px;text-align:right;min-width:24px;font-weight:700}.dbar.hoy{background:var(--green)}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){#brazo,.letra circle,.bocadillo{transition:none}.shake{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Estadísticas">📊</button></div><div class="logo">El rosco de Rodrigo</div><h1>El chousco</h1><div class="subtitle">Cinco letras, cinco definiciones y dos minutos.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Chousco del día</span><span class="badge">5 palabras · 2 minutos</span></div>
+<div class="rosco" id="rosco">
+  <div class="bocadillo" id="bocadillo"></div>
+  <svg viewBox="0 0 300 300" aria-hidden="true">
+    <g id="letras"></g>
+    <!-- Rodrigo -->
+    <g transform="translate(150 150)">
+      <line x1="0" y1="18" x2="0" y2="58" stroke="#e2556b" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="58" x2="-14" y2="86" stroke="#e2556b" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="58" x2="14" y2="86" stroke="#e2556b" stroke-width="7" stroke-linecap="round"/>
+      <line x1="0" y1="30" x2="-20" y2="46" stroke="#e2556b" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(0 26)"><g id="brazo"><line x1="0" y1="0" x2="56" y2="0" stroke="#e2556b" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="0" r="6" fill="#fbe3c8" stroke="#20243a" stroke-width="2"/></g></g>
+      <circle cx="0" cy="-8" r="20" fill="#fbe3c8" stroke="#20243a" stroke-width="3"/>
+      <path d="M-24 -20 q24 -26 48 0 z" fill="#20243a"/>
+      <circle cx="-7" cy="-11" r="2.4" fill="#20243a"/><circle cx="7" cy="-11" r="2.4" fill="#20243a"/>
+      <path d="M-12 -1 q12 7 24 0" stroke="#20243a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path id="bocaRodrigo" d="M-5 5 q5 4 10 0" stroke="#20243a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
+<div id="portada" style="text-align:center">
+  <p>Rodrigo te irá señalando cinco letras. Para cada una, una definición: adivina la palabra que empieza por esa letra.</p>
+  <p>Al pulsar <b>Empezar</b> arranca el reloj de <b>2 minutos</b>.</p>
+  <button type="button" class="empezar" id="btnEmpezar" disabled>Empezar</button>
+</div>
+<div id="juego" hidden>
+  <div class="puntuacion"><div><b id="puntos">0</b><span>Puntos</span></div><div id="relojCaja"><b id="reloj">2:00</b><span>Tiempo</span></div></div>
+  <div class="pregunta" id="pregunta">
+    <div class="empieza">Empieza por <b id="letraActual">A</b><span class="nivel" id="nivel"></span></div>
+    <div class="definicion" id="definicion"></div>
+    <div class="patron" id="patron"></div>
+    <form class="respuesta" id="formResp" autocomplete="off"><input id="entrada" placeholder="Tu respuesta" aria-label="Tu respuesta" autocapitalize="characters" spellcheck="false"><button type="submit">OK</button></form>
+    <div class="acciones"><button type="button" class="pasa" id="btnPasa">Pasapalabra</button><button type="button" class="alt" id="btnAyudaLetra">💡 Letra (−2)</button></div>
+  </div>
+  <div class="message" id="message" aria-live="polite"></div>
+  <button type="button" class="terminar" id="btnTerminar">Terminar ya</button>
+</div>
+<div id="result"><div id="resultTitle"></div><p class="note" id="resultTexto"></p><div class="resumen" id="resumen"></div><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próximo chousco en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mis estadísticas</button></div>
+</section>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>Como el rosco de la tele, pero en pequeño y con Rodrigo señalando. Hay <b>5 letras</b> y <b>2 minutos</b>: dos palabras fáciles, dos de nivel medio y una muy difícil.</p>
+<ul><li>Para cada letra verás una definición: escribe la palabra que <b>empieza</b> por esa letra. Las tildes no importan.</li>
+<li><b>Acierto: +5 puntos</b> (letra en verde).</li>
+<li><b>💡 Ayuda de letras</b> (máximo 2 por palabra): te descubre letras, pero si aciertas la palabra sale en amarillo y te quita 2 puntos por ayuda. Con dos ayudas, el acierto vale 1.</li>
+<li><b>Fallo: −2 puntos</b> (en rojo) y esa letra queda cerrada.</li>
+<li><b>Pasapalabra</b>: la dejas para después. Lo que quede en blanco al final vale 0.</li></ul>
+<p>Máximo: 25 puntos. Un chousco nuevo cada día a las 2:00 de la madrugada (hora peninsular). Recargar no para el reloj.</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tus estadísticas</h2><div class="stats" id="statsNums"></div><p style="margin:0 0 8px;font-weight:700;color:var(--ink)">Puntuaciones</p><div class="dist" id="statsDist"></div><p style="font-size:12px;margin-top:14px">Se guardan en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLOR={pendiente:'var(--accent)',ok:'var(--green)',ayuda:'var(--yellow)',fallo:'var(--red)',blanco:'var(--gray)'};
+const PASA=['¡Ja, cobarde, que pasas!','¡Ja, cobarde, que pasas!','¡Ja, cobarde, que pasas!','Pasapalabra… o pasamiedo, ¿eh?','Eso, eso, pasa, que yo me la sé.','¿Pasas? Yo no paso ni del postre.'];
+const message=$('message');
+let estado=null,actual=0,enviando=false,reloj=null,finReloj=0,shareText='',bocTimer=null,ultimoPique=false;
+
+/* ROSCO: las letras en círculo y el brazo de Rodrigo señalando la actual */
+const R=118,C=150;
+const angulo=(i,n)=>-90+i*360/n;
+function colorDe(l,fin){if(l.estado===1)return l.ayudas?COLOR.ayuda:COLOR.ok;if(l.estado===2)return COLOR.fallo;return fin?COLOR.blanco:COLOR.pendiente}
+function pintarRosco(){
+  const ls=estado.letras||[],n=ls.length||5;
+  $('letras').innerHTML=ls.map((l,i)=>{const a=angulo(i,n)*Math.PI/180,x=C+R*Math.cos(a),y=C+R*Math.sin(a);
+    return `<g class="letra${i===actual&&!estado.finished?' actual':''}"><circle cx="${x}" cy="${y}" r="27" style="fill:${colorDe(l,estado.finished)}"/><text x="${x}" y="${y}">${l.letra}</text></g>`}).join('');
+  if(ls.length&&!estado.finished)$('brazo').style.transform=`rotate(${angulo(actual,n)}deg)`;
+}
+function decir(texto,ms=2200){const b=$('bocadillo');b.textContent=texto;b.classList.add('ver');clearTimeout(bocTimer);bocTimer=setTimeout(()=>b.classList.remove('ver'),ms)}
+function cara(tipo){$('bocaRodrigo').setAttribute('d',tipo==='risa'?'M-7 4 q7 8 14 0':tipo==='pena'?'M-5 8 q5 -4 10 0':'M-5 5 q5 4 10 0')}
+
+function pendientes(){return estado.letras.map((l,i)=>l.estado===0?i:-1).filter(i=>i>=0)}
+function siguiente(desde){const p=pendientes();if(!p.length)return desde;return p.find(i=>i>desde)??p[0]}
+
+function pintar(){
+  $('dayLabel').textContent='Chousco #'+estado.numero;
+  pintarRosco();
+  if(!estado.empezado){$('portada').hidden=false;$('juego').hidden=true;$('btnEmpezar').disabled=false;return}
+  $('portada').hidden=true;
+  if(estado.finished){$('juego').hidden=true;return}
+  $('juego').hidden=false;
+  const l=estado.letras[actual];
+  $('puntos').textContent=estado.puntos;
+  $('letraActual').textContent=l.letra;$('definicion').textContent=l.def;
+  const nv=$('nivel');nv.className='nivel n'+l.nivel;nv.textContent=['','FÁCIL','MEDIO','MUY DIFÍCIL'][l.nivel]||'';
+  $('patron').innerHTML=l.patron?l.patron.split(' ').map((c,i)=>`<span class="${c!=='_'&&i>0?'dada':''}">${c==='_'?'':c}</span>`).join(''):'';
+  const b=$('btnAyudaLetra');b.textContent=l.ayudas>=estado.maxAyudas?'💡 Sin más ayudas':`💡 Letra (−2) · ${estado.maxAyudas-l.ayudas} ${estado.maxAyudas-l.ayudas===1?'queda':'quedan'}`;b.disabled=l.ayudas>=estado.maxAyudas||enviando;
+  $('btnPasa').disabled=pendientes().length<2;
+}
+function sacudir(){if(SIN_ANIM)return;const e=$('pregunta');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+
+async function llamar(ruta,cuerpo={}){
+  enviando=true;
+  try{const res=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero,...cuerpo})});const r=await res.json();
+    if(res.status===409&&r.numero===undefined){message.textContent='El chousco ha cambiado. Recarga la página.';return null}
+    if(r.empezado!==undefined)estado=r;
+    if(!res.ok){message.textContent=r.error||'No se ha podido completar.';return null}
+    return r}
+  catch(e){message.textContent='No se ha podido completar. Revisa la conexión.';return null}
+  finally{enviando=false;if(estado.finished){pararReloj();finalizar(true)}else if(estado.empezado)pintar()}
+}
+
+$('formResp').addEventListener('submit',async e=>{
+  e.preventDefault();if(enviando||!estado||estado.finished)return;
+  const txt=$('entrada').value.trim();if(!txt){message.textContent='Escribe una respuesta o pasa palabra.';return}
+  const idx=actual;const r=await llamar('/api/chousco/responder',{indice:idx,respuesta:txt});if(!r)return;
+  $('entrada').value='';
+  const l=r.letras[idx];
+  if(r.acierto){message.textContent=l.ayudas?`¡Bien! ${l.palabra}, con ayuda: +${l.puntos}`:`¡Correcto! ${l.palabra}: +5`;cara('pena')}
+  else{message.textContent=`No. Era ${l.palabra}: −2`;cara('risa');sacudir()}
+  if(!r.finished){actual=siguiente(idx);pintar();enfocar()}
+});
+$('btnPasa').onclick=()=>{
+  if(enviando||estado.finished||pendientes().length<2)return;
+  actual=siguiente(actual);$('entrada').value='';message.textContent='Pasapalabra.';
+  // De vez en cuando Rodrigo se burla (nunca dos veces seguidas)
+  if(!ultimoPique&&Math.random()<.5){decir(PASA[Math.floor(Math.random()*PASA.length)]);cara('risa');ultimoPique=true}else{ultimoPique=false;cara('normal')}
+  pintar();enfocar();
+};
+$('btnAyudaLetra').onclick=async()=>{const r=await llamar('/api/chousco/ayuda',{indice:actual});if(r){message.textContent='Ayuda usada: −2 si la aciertas.';enfocar()}};
+$('btnTerminar').onclick=async()=>{if(confirm('¿Terminar ya? Lo que quede sin contestar vale 0.'))await llamar('/api/chousco/plantarse')};
+function enfocar(){try{$('entrada').focus({preventScroll:true})}catch(e){}}
+
+async function empezar(){
+  $('btnEmpezar').disabled=true;
+  try{const res=await fetch('/api/chousco/empezar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero})});const r=await res.json();
+    if(!res.ok){$('btnEmpezar').disabled=false;return}estado=r;actual=0;pintar();arrancarReloj(estado.restante);decir('¡Empezamos! Primera letra…',1600);enfocar()}
+  catch(e){$('btnEmpezar').disabled=false}
+}
+
+/* RELOJ */
+function arrancarReloj(seg){
+  pararReloj();finReloj=performance.now()+seg*1000;
+  const tic=async()=>{const q=Math.max(0,(finReloj-performance.now())/1000),s=Math.ceil(q);
+    $('reloj').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('relojCaja').classList.toggle('prisa',q<=15);
+    if(q<=0){pararReloj();await esperarFin()}};
+  tic();reloj=setInterval(tic,200);
+}
+function pararReloj(){if(reloj){clearInterval(reloj);reloj=null}}
+async function esperarFin(){
+  for(let i=0;i<6;i++){try{const res=await fetch('/api/chousco/reto',{cache:'no-store'});const r=await res.json();estado=r;if(r.finished){finalizar(true);return}}catch(e){}await new Promise(r=>setTimeout(r,700))}
+  message.textContent='Se ha acabado el tiempo. Recarga la página para ver tu resultado.';
+}
+
+function finalizar(enVivo){
+  if(!estado||!estado.finished||$('result').style.display==='block')return;
+  pararReloj();pintarRosco();$('brazo').style.transform='rotate(-60deg)';
+  $('juego').hidden=true;$('portada').hidden=true;$('result').style.display='block';
+  const p=estado.puntos;
+  $('resultTitle').textContent=p>=25?'¡Chousco perfecto!':p>=18?'¡Muy bien!':p>=10?'No está mal':p>=0?'Rodrigo se ríe un poco':'Rodrigo se ríe mucho';
+  cara(p>=10?'pena':'risa');decir(p>=18?'Vale, vale… hoy me has ganado.':p>=10?'Ni tan mal.':'¡Ja! Mañana más.',3000);
+  const t=estado.segundos,mm=`${Math.floor(t/60)}:${String(Math.round(t%60)).padStart(2,'0')}`;
+  $('resultTexto').textContent=`${p} de ${estado.puntosMax} puntos en ${mm}.`;
+  $('resumen').innerHTML=estado.letras.map(l=>{const col=colorDe(l,true);const etq=l.estado===1?(l.ayudas?`+${l.puntos} (${l.ayudas} ${l.ayudas===1?'ayuda':'ayudas'})`:'+5'):l.estado===2?'−2':'0';
+    return `<div><i style="background:${col}">${l.letra}</i><span><b>${l.palabra}</b> <small style="color:var(--muted)">· ${['','fácil','medio','muy difícil'][l.nivel]}</small><br>${l.def}</span><em>${etq}</em></div>`}).join('');
+  const bolas=estado.letras.map(l=>l.estado===1?(l.ayudas?'🟡':'🟢'):l.estado===2?'🔴':'⚪').join('');
+  shareText=`El chousco #${estado.numero} ⭕ ${p}/${estado.puntosMax}\n${bolas} · ⏱️ ${mm}`;
+  guardarResultado();iniciarCuenta();
+  if(enVivo){if(p>=18)confeti();setTimeout(()=>abrirModal('mStats'),p>=18&&!SIN_ANIM?1800:1100)}
+}
+
+/* ESTADÍSTICAS */
+function leerStats(){try{return JSON.parse(localStorage.getItem('ch_stats'))||{}}catch(e){return {}}}
+function guardarResultado(){try{const s=leerStats();if(!s[estado.numero]){s[estado.numero]={p:estado.puntos};localStorage.setItem('ch_stats',JSON.stringify(s))}}catch(e){}}
+function pintarStats(){
+  const s=leerStats(),nums=Object.keys(s).map(Number).sort((a,b)=>a-b),hoyN=estado?estado.numero:0,jug=nums.length,pts=nums.map(n=>s[n].p),dist=[0,0,0,0];
+  pts.forEach(p=>dist[p>=21?0:p>=15?1:p>=8?2:3]++);
+  let mejor=0,run=0,prev=null;nums.forEach(n=>{run=(prev!==null&&n===prev+1)?run+1:1;mejor=Math.max(mejor,run);prev=n});
+  let actualR=0,n=s[hoyN]?hoyN:hoyN-1;while(s[n]){actualR++;n--}
+  $('statsNums').innerHTML=[[jug,'Jugados'],[jug?(pts.reduce((a,b)=>a+b,0)/jug).toFixed(1).replace('.',','):0,'Media'],[jug?Math.max(...pts):0,'Mejor'],[actualR,'Días seguidos']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  const max=Math.max(1,...dist),hoy=s[hoyN],et=['21-25','15-20','8-14','Menos de 8'],k=hoy?(hoy.p>=21?0:hoy.p>=15?1:hoy.p>=8?2:3):-1;
+  $('statsDist').innerHTML=dist.map((v,i)=>`<div class="drow"><i>${et[i]}</i><div class="dbar${i===k?' hoy':''}" style="width:${Math.max(8,v/max*100)}%">${v}</div></div>`).join('');
+}
+
+/* VENTANAS Y BOTONES */
+function abrirModal(id){if(id==='mStats')pintarStats();$(id).classList.add('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>abrirModal('mAyuda');$('btnStats').onclick=()=>abrirModal('mStats');$('btnStats2').onclick=()=>abrirModal('mStats');
+$('btnEmpezar').onclick=empezar;
+try{if(!localStorage.getItem('ch_visto')){abrirModal('mAyuda');localStorage.setItem('ch_visto','1')}}catch(e){}
+
+/* COMPARTIR */
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+$('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+$('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+
+/* CUENTA ATRÁS hasta las 2:00 (hora peninsular) */
+let cuentaTimer=null;const HORA_CAMBIO=2;
+function segundosHastaCambio(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=$('cuenta');const tic=()=>{const t=segundosHastaCambio();if(t>=86400-2){el.textContent='¡Ya hay chousco nuevo! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* CONFETI */
+function confeti(){if(SIN_ANIM)return;const cv=$('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#7658d6','#43a66b','#3984e8','#e6b93d','#e8577a'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+
+/* ARRANQUE (antes de empezar se ve el rosco vacío con cinco huecos) */
+(async function init(){
+  try{const res=await fetch('/api/chousco/reto',{cache:'no-store'});if(!res.ok)throw new Error();
+    estado=await res.json();
+    if(!estado.letras){estado.letras=Array.from({length:5},()=>({letra:'?',estado:0,ayudas:0}))}
+    if(estado.empezado&&!estado.finished){actual=siguiente(-1);message.textContent='¡El reloj sigue corriendo!';arrancarReloj(estado.restante)}
+    pintar();if(estado.finished)finalizar(false);
+  }catch(e){message.textContent='No se ha podido cargar el chousco. Recarga la página.'}
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

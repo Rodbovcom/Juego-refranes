@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La apuesta</title>
+<meta name="description" content="Descubre la frase célebre del día comprando letras… sin arruinarte por el camino.">
+<meta name="theme-color" content="#7658d6">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="La apuesta">
+<meta property="og:description" content="Descubre la frase célebre del día comprando letras… sin arruinarte por el camino.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/apuesta">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-apuesta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f8fc;--ink:#20243a;--muted:#687087;--line:#d8ddec;--blue:#3984e8;--green:#43a66b;--red:#e2556b;--gray:#7c8497;--card:#fff;--accent:#7658d6;--key:#e7eaf2;--badgebg:#f0edff;--badgeink:#6748c5;--shadow:#25345a0a;--oro:#d4a017;--hueco:#eef0f6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#13151d;--ink:#e8eaf2;--muted:#9aa1b6;--line:#2d3243;--gray:#565d70;--card:#1b1e29;--key:#353b4e;--badgebg:#2c2550;--badgeink:#bfb0ff;--shadow:#0000004d;--accent:#8a6ff0;--hueco:#2a2f3f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,620px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative}
+.logo{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(27px,6vw,38px);margin:7px 0 4px;letter-spacing:-.04em}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+.dayline{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.badge{background:var(--badgebg);color:var(--badgeink);padding:5px 9px;border-radius:99px;white-space:nowrap}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:white;font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
+.marcador{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px}.saldo{font-size:26px;font-weight:850;font-variant-numeric:tabular-nums}.saldo small{font-size:13px;color:var(--muted);font-weight:700}
+.saldo.baja{animation:baja .5s}@keyframes baja{30%{color:var(--red);transform:scale(1.06)}}
+.intentos{text-align:right;font-size:13px;color:var(--muted);font-weight:700}.intentos i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ink);margin-left:4px;vertical-align:middle}.intentos i.gastado{background:var(--red)}
+.comodin{text-align:center;margin:-6px 0 12px}.comodin button{font-size:13px;padding:8px 12px}.comodin b{font-size:15px;color:var(--accent)}
+.pista{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 14px}.pista b{color:var(--ink)}
+.tablero{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding:6px 0}
+.palabra{display:flex;gap:4px}
+.l{width:clamp(24px,7vw,34px);height:clamp(32px,9vw,42px);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:850;font-size:clamp(16px,4.6vw,22px);text-transform:uppercase;background:var(--hueco);border-bottom:3px solid var(--line)}
+body.fest .l:empty::before{content:var(--icono);font-size:.7em;opacity:.35}
+.l.vista{background:var(--card);border:2px solid var(--line);border-bottom-width:3px}.l.nueva{animation:nueva .45s ease}.l.signo{background:transparent;border:0;width:auto;min-width:8px}
+@keyframes nueva{0%{transform:rotateY(90deg)}100%{transform:none}}
+.precios{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--muted);font-weight:700;margin:16px 0 8px;flex-wrap:wrap}
+.teclado{display:grid;gap:6px}.fila{display:flex;justify-content:center;gap:5px}
+.k{flex:1;max-width:42px;padding:10px 0 8px;background:var(--key);color:var(--ink);font-weight:850;font-size:15px;line-height:1.1}.k small{display:block;font-size:9px;font-weight:700;color:var(--muted)}.k.vocal{background:var(--badgebg);color:var(--badgeink)}
+.k.si{background:var(--green);color:#fff}.k.no{background:var(--gray);color:#fff}.k.si small,.k.no small{color:#fff}
+.resolver{display:flex;gap:8px;margin-top:16px}.resolver input{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:12px;font-size:15px;background:var(--card);color:var(--ink);text-transform:uppercase}.resolver input:focus{outline:none;border-color:var(--accent)}
+.aviso{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.message{min-height:22px;text-align:center;font-size:14px;font-weight:700;margin:12px 0 0}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#result{display:none;text-align:center;margin-top:14px}#resultTitle{font-size:22px;font-weight:850}.puntos{font-size:34px;font-weight:900;color:var(--oro);margin:4px 0}.autor{font-weight:800;margin-top:8px}.note{font-size:14px;line-height:1.5;color:var(--muted);margin:6px 0}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.wa{background:#1f9d55}.tg{background:#229ed9}.alt{background:var(--key);color:var(--ink)}
+.countdown{margin-top:14px;font-size:13px;color:var(--muted)}.countdown b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}.linkbtn{margin-top:12px;background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.hucha{text-align:center;margin-bottom:14px}.hucha b{display:block;font-size:36px;color:var(--oro)}.hucha span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:14px}.stats b{display:block;font-size:22px}.stats span{font-size:11px;color:var(--muted)}
+.historial{display:grid;gap:4px;font-size:13px}.historial div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 2px}.historial .hoy{font-weight:800}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(prefers-reduced-motion:reduce){.saldo.baja,.l.nueva,.shake{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button><button type="button" class="hbtn" id="btnStats" aria-label="Tu hucha">🐷</button></div><div class="logo">La frase célebre del día</div><h1>La apuesta</h1><div class="subtitle">Descubre quién lo dijo… sin arruinarte por el camino.</div></header>
+<section class="panel">
+<div class="dayline"><span id="dayLabel">Apuesta del día</span><span class="badge">Empiezas con 1.000 choueuros</span></div>
+<div class="marcador"><div class="saldo" id="saldo">1.000 <small>choueuros</small></div><div class="intentos" id="intentos"></div></div>
+<p class="pista" id="pista"></p>
+<div class="comodin" id="comodinZona"><button type="button" class="alt" id="btnComodin">💡 Comodín: iniciales del autor</button></div>
+<div class="tablero" id="tablero" aria-label="Frase"></div>
+<div id="juego">
+  <div class="precios" id="precios"></div>
+  <div class="teclado" id="teclado"></div>
+  <form class="resolver" id="formResolver" autocomplete="off"><input id="intento" placeholder="Escribe la frase completa" aria-label="Tu respuesta"><button type="submit" id="btnResolver">Resolver</button></form>
+  <div class="aviso" id="aviso"></div>
+</div>
+<div class="message" id="message" aria-live="polite">Cargando la apuesta…</div>
+<div id="result"><div id="resultTitle"></div><div class="puntos" id="resultPuntos"></div><div class="autor" id="resultAutor"></div><p class="note" id="resultNota"></p><div class="sharebtns"><button type="button" id="shareWa" class="wa">WhatsApp</button><button type="button" id="shareTg" class="tg">Telegram</button><button type="button" id="shareNative" style="display:none">Más…</button><button type="button" id="share" class="alt">Copiar resultado</button></div><div class="countdown">Próxima apuesta en<b id="cuenta">--:--:--</b></div><button type="button" class="linkbtn" id="btnStats2">Ver mi hucha</button></div>
+</section>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<p>Cada día hay una <b>frase célebre</b> de un personaje histórico, con algunas letras ya destapadas y una pista sobre quién la dijo.</p>
+<ul><li>Empiezas con <b>1.000 choueuros</b>.</li><li>Comprar una <b>vocal</b> cuesta <b>125</b> y una <b>consonante</b>, <b>75</b>. Se paga aunque la letra no esté en la frase.</li><li>Una vez por partida puedes usar el <b>💡 comodín</b>: te da las iniciales del autor por <b>300</b>.</li><li>Cuando creas que la sabes, escríbela y pulsa <b>Resolver</b>. No hace falta poner tildes ni signos.</li><li>Cada intento fallido cuesta <b>250</b>. Con <b>3 fallos</b>, pierdes la apuesta y te llevas 0.</li></ul>
+<p>Si aciertas, <b>lo que te quede en el bolsillo es tu premio del día</b> y va a tu hucha 🐷, que acumula todos tus días. Cada día empiezas otra vez con 1.000.</p>
+<p>Apuesta nueva a las 2:00 de la madrugada (hora peninsular). Recargar no devuelve lo gastado.</p></div></div>
+<div class="modal" id="mStats" role="dialog" aria-modal="true" aria-labelledby="tStats"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tStats">Tu hucha 🐷</h2><div class="hucha"><b id="huchaTotal">0</b><span>choueuros acumulados</span></div><div class="stats" id="statsNums"></div><p style="margin:0 0 6px;font-weight:700;color:var(--ink)">Últimas apuestas</p><div class="historial" id="historial"></div><p style="font-size:12px;margin-top:14px">Tu hucha se guarda en este navegador.</p></div></div>
+<canvas id="confeti"></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FILAS=['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'],VOCALES='AEIOU';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); // 1.000 con punto, también en cuatro cifras
+const message=$('message');
+let estado=null,enviando=false,mascaraAnterior='',saldoAnterior=null,shareText='';
+
+function letra(ch){return ch.normalize('NFD').replace(/n\u0303/gi,'ñ').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ]/g,'')}
+function pintar(){
+  $('dayLabel').textContent='Apuesta #'+estado.numero;
+  $('pista').innerHTML='Pista: <b></b>';$('pista').querySelector('b').textContent=estado.pista;
+  const cz=$('comodinZona');
+  if(estado.comodin){cz.innerHTML='Iniciales del autor: <b></b>';cz.querySelector('b').textContent=estado.comodin}
+  else{cz.innerHTML=`<button type="button" class="alt" id="btnComodin">💡 Comodín: iniciales del autor (${estado.precios.comodin})</button>`;const bc=$('btnComodin');bc.disabled=estado.finished||estado.saldo<estado.precios.comodin;bc.onclick=usarComodin}
+  cz.style.display=estado.finished&&!estado.comodin?'none':'';
+  const s=$('saldo');s.innerHTML=`${fmt(estado.saldo)} <small>choueuros</small>`;
+  if(saldoAnterior!==null&&estado.saldo<saldoAnterior&&!SIN_ANIM){s.classList.remove('baja');void s.offsetWidth;s.classList.add('baja')}
+  saldoAnterior=estado.saldo;
+  $('intentos').innerHTML='Fallos '+Array.from({length:estado.maxFallos},(_,i)=>`<i class="${i<estado.fallos?'gastado':''}"></i>`).join('');
+  // Tablero: palabra a palabra para que no se partan al saltar de línea
+  const tab=$('tablero');tab.innerHTML='';
+  estado.mascara.split(' ').forEach((pal,pi)=>{
+    const w=document.createElement('div');w.className='palabra';
+    [...pal].forEach((ch,ci)=>{
+      const d=document.createElement('div');const esLetra=ch==='_'||letra(ch)!=='';
+      if(!esLetra){d.className='l signo';d.textContent=ch}
+      else if(ch==='_'){d.className='l';d.setAttribute('aria-label','letra oculta')}
+      else{d.className='l vista';d.textContent=ch;const pos=estado.mascara.split(' ').slice(0,pi).join(' ').length+(pi?1:0)+ci;if(mascaraAnterior&&mascaraAnterior[pos]==='_')d.classList.add('nueva')}
+      w.appendChild(d)});
+    tab.appendChild(w)});
+  mascaraAnterior=estado.mascara;
+  // Teclado
+  const p=estado.precios;$('precios').innerHTML=`<span>Vocal: ${p.vocal}</span><span>Consonante: ${p.consonante}</span><span>Fallo al resolver: ${p.fallo}</span>`;
+  const usadas=new Map(estado.compradas.map(c=>[c.letra,c.veces]));
+  const tec=$('teclado');tec.innerHTML='';
+  FILAS.forEach(f=>{const row=document.createElement('div');row.className='fila';
+    [...f].forEach(ch=>{const b=document.createElement('button');b.type='button';const vocal=VOCALES.includes(ch),precio=vocal?p.vocal:p.consonante;
+      b.className='k'+(vocal?' vocal':'');b.innerHTML=`${ch}<small>${precio}</small>`;
+      if(estado.iniciales.includes(ch)){b.className='k si';b.disabled=true;b.innerHTML=`${ch}<small>gratis</small>`}
+      else if(usadas.has(ch)){const v=usadas.get(ch);b.className='k '+(v?'si':'no');b.disabled=true;b.innerHTML=`${ch}<small>${v?'×'+v:'no'}</small>`}
+      else if(estado.saldo<precio||estado.finished)b.disabled=true;
+      b.setAttribute('aria-label',`${ch}, ${b.disabled?'no disponible':precio+' choueuros'}`);
+      b.onclick=()=>comprar(ch);row.appendChild(b)});
+    tec.appendChild(row)});
+  $('aviso').textContent=`Si fallas, pierdes ${p.fallo}. Te ${estado.maxFallos-estado.fallos===1?'queda 1 intento':'quedan '+(estado.maxFallos-estado.fallos)+' intentos'}.`;
+  $('juego').style.display=estado.finished?'none':'';
+}
+function sacudir(el){if(SIN_ANIM)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+async function enviar(ruta,cuerpo){
+  if(enviando||!estado||estado.finished)return null;enviando=true;
+  try{const res=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({numero:estado.numero,...cuerpo})});const r=await res.json();
+    if(res.status===409){message.textContent='La apuesta ha cambiado. Recarga la página para ver la de hoy.';return null}
+    if(r.mascara){estado=r;pintar()}
+    if(!res.ok){message.textContent=r.error||'No se ha podido completar.';if(estado.finished)finalizar(false);return null}
+    return r}
+  catch(e){message.textContent='No se ha podido completar. Revisa la conexión.';return null}
+  finally{enviando=false}
+}
+async function usarComodin(){const r=await enviar('/api/apuesta/comodin',{});if(r)message.textContent='Comodín usado: ya tienes las iniciales del autor.'}
+async function comprar(ch){
+  const r=await enviar('/api/apuesta/letra',{letra:ch});if(!r)return;
+  message.textContent=r.veces===1?`¡Hay una ${r.letra}!`:r.veces?`¡Hay ${r.veces} ${r.letra}!`:`No hay ninguna ${r.letra}. Choueuros a la basura.`;
+  if(!r.veces)sacudir($('tablero'));
+}
+$('formResolver').addEventListener('submit',async e=>{
+  e.preventDefault();const txt=$('intento').value.trim();if(!txt){message.textContent='Escribe la frase completa antes de resolver.';return}
+  const r=await enviar('/api/apuesta/resolver',{frase:txt});if(!r)return;
+  if(r.acierto){finalizar(true)}
+  else{sacudir($('formResolver'));if(r.finished)finalizar(true);else message.textContent=`No es esa. Pierdes ${r.precios.fallo} choueuros.`}
+});
+
+function finalizar(enVivo){
+  $('result').style.display='block';$('juego').style.display='none';message.textContent='';
+  $('resultTitle').textContent=estado.ganado?(estado.puntos>=700?'¡Apuesta magistral!':estado.puntos>=400?'¡Apuesta ganada!':'¡Por los pelos!'):'Apuesta perdida';
+  $('resultPuntos').textContent=`+${fmt(estado.puntos)} 🪙`;
+  $('resultAutor').textContent='— '+estado.autor;
+  $('resultNota').textContent=estado.nota;
+  const compradas=estado.compradas.length;
+  shareText=`La apuesta #${estado.numero} ${estado.ganado?'💰':'💸'} ${fmt(estado.puntos)} choueuros\n🔤 ${compradas} ${compradas===1?'letra comprada':'letras compradas'} · ❌ ${estado.fallos} ${estado.fallos===1?'fallo':'fallos'}${estado.comodin?' · 💡':''}\n🐷 Hucha: ${fmt(guardarResultado())}`;
+  iniciarCuenta();pintar();
+  if(enVivo){if(estado.ganado)confeti();setTimeout(()=>abrirModal('mStats'),estado.ganado&&!SIN_ANIM?1800:900)}
+}
+
+/* HUCHA (clasificación personal, en el navegador) */
+function leerStats(){try{return JSON.parse(localStorage.getItem('ap_stats'))||{}}catch(e){return {}}}
+function guardarResultado(){const s=leerStats();try{if(!s[estado.numero]){s[estado.numero]={p:estado.puntos,w:estado.ganado};localStorage.setItem('ap_stats',JSON.stringify(s))}}catch(e){}return Object.values(s).reduce((t,x)=>t+(x.p||0),0)}
+function pintarStats(){
+  const s=leerStats(),nums=Object.keys(s).map(Number).sort((a,b)=>b-a),total=nums.reduce((t,n)=>t+s[n].p,0),gan=nums.filter(n=>s[n].w).length;
+  $('huchaTotal').textContent=fmt(total);
+  $('statsNums').innerHTML=[[nums.length,'Días'],[nums.length?Math.round(gan*100/nums.length):0,'% ganadas'],[nums.length?fmt(Math.round(total/nums.length)):0,'Media'],[nums.length?fmt(Math.max(...nums.map(n=>s[n].p))):0,'Mejor día']].map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+  $('historial').innerHTML=nums.length?nums.slice(0,10).map(n=>`<div class="${estado&&n===estado.numero?'hoy':''}"><span>Apuesta #${n}${estado&&n===estado.numero?' (hoy)':''}</span><span>${s[n].w?'+'+fmt(s[n].p):'0 💸'}</span></div>`).join(''):'<div><span>Aún no has terminado ninguna apuesta.</span></div>';
+}
+
+/* VENTANAS */
+function abrirModal(id){if(id==='mStats')pintarStats();$(id).classList.add('open')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>abrirModal('mAyuda');$('btnStats').onclick=()=>abrirModal('mStats');$('btnStats2').onclick=()=>abrirModal('mStats');
+try{if(!localStorage.getItem('ap_visto')){abrirModal('mAyuda');localStorage.setItem('ap_visto','1')}}catch(e){}
+
+/* COMPARTIR */
+function pageUrl(){return /^https?:/.test(location.href)?location.href:''}
+function shareMsg(){const u=pageUrl();return u?shareText+'\n'+u:shareText}
+function openShare(url){window.open(url,'_blank','noopener')}
+$('shareWa').addEventListener('click',()=>openShare('https://wa.me/?text='+encodeURIComponent(shareMsg())));
+$('shareTg').addEventListener('click',()=>{const u=pageUrl();openShare('https://t.me/share/url?url='+encodeURIComponent(u||shareText)+(u?'&text='+encodeURIComponent(shareText):''))});
+if(navigator.share){const sn=$('shareNative');sn.style.display='';sn.addEventListener('click',()=>{const u=pageUrl();navigator.share(u?{text:shareText,url:u}:{text:shareText}).catch(()=>{})})}
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareMsg());$('share').textContent='¡Copiado!'}catch(e){window.prompt('Copia tu resultado:',shareMsg())}});
+
+/* CUENTA ATRÁS */
+let cuentaTimer=null;
+const HORA_CAMBIO=2; // los retos cambian a las 2:00 (hora peninsular)
+function segundosHastaMedianoche(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)return;const el=$('cuenta');const tic=()=>{const t=segundosHastaMedianoche();if(t>=86400-2){el.textContent='¡Ya hay apuesta nueva! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* CONFETI */
+function confeti(){if(SIN_ANIM)return;const cv=$('confeti'),ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#d4a017','#f2c94c','#43a66b','#7658d6','#e8577a'],ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,s:5+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const fin=performance.now()+2800;(function f(t){ctx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(0,0,p.s/2,0,6.28);ctx.fill();ctx.restore()});if(t<fin)requestAnimationFrame(f);else ctx.clearRect(0,0,cv.width,cv.height)})(performance.now())}
+
+/* ARRANQUE */
+(async function init(){
+  try{const res=await fetch('/api/apuesta/reto',{cache:'no-store'});if(!res.ok)throw new Error();
+    estado=await res.json();pintar();
+    if(estado.finished)finalizar(false);else message.textContent=estado.compradas.length||estado.fallos?'Sigues donde lo dejaste.':'Compra letras o arriésgate a resolver.';
+  }catch(e){message.textContent='No se ha podido cargar la apuesta. Recarga la página.'}
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La historia · Temporadas</title>
+<meta name="description" content="Una historia por temporadas: un turno al día, avanzas o retrocedes, y el primero en llegar al final gana.">
+<meta name="theme-color" content="#1d1d1f">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- Vista previa al compartir (WhatsApp, Telegram…). Si cambias de dominio, sustituye la dirección en estas líneas. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Refranes cruzados">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="La historia · Temporadas">
+<meta property="og:description" content="Una historia por temporadas: una decisión al día, avanzas o retrocedes, y el primero en llegar al final gana.">
+<meta property="og:url" content="https://refranes-cruzados.rodrigobovedac.workers.dev/historia">
+<meta property="og:image" content="https://refranes-cruzados.rodrigobovedac.workers.dev/img/og-historia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f4f4f2;--ink:#1d1d1f;--muted:#6e6e73;--line:#d6d6d3;--card:#fff;--accent:#1d1d1f;--key:#e9e9e6;--badgebg:#e9e9e6;--badgeink:#1d1d1f;--shadow:#0000000d;--green:#3a8a5c;--red:#b84a4a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#ededed;--muted:#9a9a9a;--line:#2e2e2e;--card:#1b1b1b;--accent:#ededed;--key:#2a2a2a;--badgebg:#2a2a2a;--badgeink:#ededed;--shadow:#0000004d;--green:#6cc08f;--red:#e08080;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,600px);padding:20px 15px 32px}header{text-align:center;padding:8px 0 18px;border-bottom:1px solid var(--line);position:relative;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.logo{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800}h1{font-family:Georgia,serif;font-size:clamp(28px,7vw,40px);margin:7px 0 4px;letter-spacing:-.02em;font-weight:700}.subtitle{color:var(--muted);font-size:14px;padding:0 30px}
+.hbtns{position:absolute;top:4px;right:0;display:flex;gap:6px}.hbtn{background:var(--key);color:var(--ink);width:36px;height:36px;padding:0;border-radius:50%;font-size:16px}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button{touch-action:manipulation;border:0;border-radius:10px;background:var(--accent);color:var(--bg);font-weight:750;font-size:14px;padding:12px 16px;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button:disabled{opacity:.45;cursor:not-allowed}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 8px 24px var(--shadow)}
+/* Recorrido */
+.recorrido{margin-top:16px}.pista{display:grid;gap:4px;align-items:end}
+.casilla{text-align:center;font-family:system-ui,sans-serif}.casilla .punto{height:14px;border-radius:4px;background:var(--key);position:relative}.casilla.pasada .punto{background:var(--muted)}.casilla.yo .punto{background:var(--ink)}
+.casilla .gente{font-size:10px;color:var(--muted);height:14px;line-height:14px}.casilla .num{font-size:10px;color:var(--muted);margin-top:3px}
+.casilla.yo .num{color:var(--ink);font-weight:800}.meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;font-family:system-ui,sans-serif}
+.comparativa{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5;font-family:system-ui,sans-serif}.comparativa b{color:var(--ink)}
+/* Escena */
+.etiqueta{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.titulo{font-size:26px;margin:4px 0 12px;font-weight:700}
+.texto{font-size:17px;line-height:1.65;margin:0 0 14px}.regreso{font-style:italic;color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 10px;border-left:3px solid var(--line);padding-left:12px}
+.opciones{display:grid;gap:8px;margin-top:6px}.op{text-align:left;background:var(--key);color:var(--ink);font-family:Georgia,serif;font-size:16px;font-weight:600;line-height:1.35;padding:14px 16px;border:1px solid transparent}.op:hover:not(:disabled){border-color:var(--ink)}
+.op small{display:block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.resultado{margin-top:4px}.hecha{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 14px}.hecha .q{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}.hecha p{margin:0;font-size:15px;line-height:1.55}.hecha.n1{border-color:var(--green)}.hecha.n-1{border-color:var(--red)}.nota{font-family:system-ui,sans-serif;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;margin-left:6px}.nota.n1{background:#3a8a5c22;color:var(--green)}.nota.n0{background:var(--key);color:var(--muted)}.nota.n-1{background:#b84a4a22;color:var(--red)}.balance{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin:4px 0 12px}.avance{display:inline-block;font-family:system-ui,sans-serif;font-weight:800;font-size:13px;padding:5px 10px;border-radius:99px;margin-bottom:10px}
+.avance.mas{background:#3a8a5c22;color:var(--green)}.avance.igual{background:var(--key);color:var(--muted)}.avance.menos{background:#b84a4a22;color:var(--red)}
+.manana{font-family:system-ui,sans-serif;text-align:center;font-size:13px;color:var(--muted);margin-top:16px}.manana b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.perfiles{display:grid;gap:10px;margin-top:10px}.perfil{text-align:left;background:var(--key);color:var(--ink);padding:14px 16px;font-family:Georgia,serif}.perfil b{display:block;font-size:17px}.perfil span{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:4px;line-height:1.4}
+.final{text-align:center}.final .texto{font-size:18px}.premio{font-family:system-ui,sans-serif;font-size:15px;margin:14px 0}.premio b{display:block;font-size:40px}
+.sharebtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.wa{background:#1f9d55;color:#fff}.tg{background:#229ed9;color:#fff}.alt{background:var(--key);color:var(--ink)}
+.message{min-height:20px;text-align:center;font-size:14px;font-weight:700;margin:10px 0 0;font-family:system-ui,sans-serif}
+.aviso{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}.mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto;padding:22px;position:relative;font-family:system-ui,sans-serif}.mbox h2{margin:0 0 12px;font-size:20px}.mbox p,.mbox li{font-size:14px;line-height:1.5;color:var(--muted)}.mbox ul{padding-left:18px}.mclose{position:absolute;top:10px;right:10px;background:transparent;color:var(--muted);font-size:20px;padding:6px 10px}
+.aparece{animation:aparece .5s ease}@keyframes aparece{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.aparece{animation:none}}
+</style>
+</head>
+<body><main>
+<header><div class="hbtns"><button type="button" class="hbtn" id="btnAyuda" aria-label="Cómo se juega">?</button></div><div class="logo">La historia · Temporada <span id="numTemp">1</span></div><h1 id="nombreTemp">La historia</h1><div class="subtitle">Un turno al día. El primero en llegar al final, gana.</div></header>
+<section class="panel ui" id="recorridoPanel" hidden>
+  <div class="recorrido"><div class="pista" id="pista"></div><div class="meta"><span>Inicio</span><span>Final</span></div></div>
+  <div class="comparativa" id="comparativa"></div>
+</section>
+<section class="panel" id="escena"><p class="texto ui" style="text-align:center;color:var(--muted)">Cargando la historia…</p></section>
+<div class="message" id="message" aria-live="polite"></div>
+<p class="aviso">Tu avance se guarda en este navegador: si cambias de móvil o borras los datos, empezarás de cero.</p>
+</main>
+<div class="modal" id="mAyuda" role="dialog" aria-modal="true" aria-labelledby="tAyuda"><div class="mbox"><button type="button" class="mclose" data-cierra aria-label="Cerrar">✕</button><h2 id="tAyuda">¿Cómo se juega?</h2>
+<div id="ayudaTemporada"><p>Una historia por temporadas. Cada día juegas una vez.</p></div>
+<ul><li>Cada opción tiene su riesgo: unas son prudentes y otras pueden salir muy bien… o muy mal.</li>
+<li>Al empezar eliges un <b>perfil</b>. Las opciones marcadas con tu perfil te salen mejor más a menudo.</li>
+<li>Si un día no juegas, no avanzas, pero tampoco retrocedes.</li>
+<li>Arriba ves por dónde vas y cuántos jugadores van por delante y por detrás.</li>
+<li>Cuando llegas al final, tu premio es el <b>número de días</b> que has tardado: cuantos menos, mejor. Después, a esperar la siguiente temporada.</li></ul>
+<p>Las decisiones se renuevan cada día a las 2:00 de la madrugada (hora peninsular).</p></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const SIN_ANIM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const message=$('message');
+const DESC={fuerza:'Resuelves con el cuerpo antes que con la cabeza. Si hay que empujar una puerta, la empujas.',astucia:'Te mueves bien entre la gente. Sabes a quién preguntar y cuándo callar.',inteligencia:'Observas, piensas y no das un paso sin entender por qué.'};
+let estado=null,enviando=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const U=()=>estado.temporada.unidad||'Etapa',u=()=>U().toLowerCase();
+const NOTA={'1':['n1','Bien'],'0':['n0','Regular'],'-1':['n-1','Mal']};
+function notaHtml(n){const x=NOTA[String(n)]||NOTA['0'];return `<span class="nota ${x[0]}">${x[1]}</span>`}
+function hechaHtml(h,k){return `<div class="hecha n${h.nota}"><div class="q">Escena ${k+1} · «${esc(h.opcion)}»${notaHtml(h.nota)}</div><p>${esc(h.texto)}</p></div>`}
+function pintarRecorrido(){
+  const t=estado.temporada,j=estado.jugador,c=estado.comparativa;
+  $('recorridoPanel').hidden=!j.perfil;
+  if(!j.perfil)return;
+  $('pista').style.gridTemplateColumns=`repeat(${t.etapas},1fr)`;
+  $('pista').innerHTML=Array.from({length:t.etapas},(_,i)=>{const n=i+1;const cls=j.terminado?'pasada':n<j.pos?'pasada':n===j.pos?'yo':'';
+    const gente=c?c.porEtapa[i]-(n===j.pos&&!j.terminado?1:0):0;
+    return `<div class="casilla ${cls}"><div class="gente">${gente>0?'👤'.repeat(Math.min(gente,2))+(gente>2?'+':''):''}</div><div class="punto"></div><div class="num">${n===j.pos&&!j.terminado?'TÚ':n}</div></div>`}).join('');
+  let txt='';
+  if(!c)txt='La comparación con otros jugadores aún no está activada.';
+  else if(j.terminado)txt=`Has llegado en <b>${j.diasFinal} días</b>. Puesto <b>${c.puesto}</b> de ${c.llegados} ${c.llegados===1?'jugador que ha llegado':'jugadores que han llegado'}.`;
+  else{txt=`Por delante: <b>${c.delante}</b> · A tu altura: <b>${c.igual}</b> · Por detrás: <b>${c.detras}</b>`;
+    if(c.llegados)txt+=`<br>Ya ${c.llegados===1?'ha llegado 1 jugador':'han llegado '+c.llegados+' jugadores'} al final (el más rápido, en ${c.mejorDias} días).`}
+  $('comparativa').innerHTML=txt;
+}
+function avanceHtml(a,llegada){
+  if(llegada)return '<span class="avance mas">¡Has llegado al final!</span>';
+  const n=a===1||a===-1?u():u()+'s';
+  if(a>0)return `<span class="avance mas">Avanzas ${a} ${n}</span>`;
+  if(a<0)return `<span class="avance menos">Retrocedes ${-a} ${n}</span>`;
+  return '<span class="avance igual">Te quedas donde estás</span>';
+}
+function fechaCorta(iso){const f=new Date(iso+'T12:00:00Z');return `${f.getUTCDate()}/${f.getUTCMonth()+1}`}
+function pintar(nuevo=false){
+  const t=estado.temporada,j=estado.jugador;
+  $('numTemp').textContent=t.id;$('nombreTemp').textContent=t.nombre;
+  $('ayudaTemporada').innerHTML=t.escenas>1
+    ?`<p>Temporada ${t.id}: <b>${t.etapas} capítulos</b>. Cada día juegas <b>un capítulo con ${t.escenas} decisiones</b>. Cada decisión puede salir bien, regular o mal, y al final se suman:</p><ul><li>Las tres bien: avanzas <b>2 capítulos</b>.</li><li>Balance de +2: avanzas <b>1</b>.</li><li>Entre +1 y −1: te quedas en el mismo capítulo.</li><li>−2 o peor: <b>retrocedes 1</b>.</li></ul>`
+    :`<p>Temporada ${t.id}: <b>${t.etapas} etapas</b>. Cada día puedes tomar <b>una sola decisión</b>, que puede hacerte avanzar, quedarte o retroceder.</p>`;
+  pintarRecorrido();
+  const esc_=$('escena');let html='';
+  const proxima=estado.siguiente?`<p class="ui" style="color:var(--muted);font-size:14px">La próxima temporada, <b>«${esc(estado.siguiente.nombre)}»</b>, empieza el ${fechaCorta(estado.siguiente.inicio)}.</p>`:'<p class="ui" style="color:var(--muted);font-size:14px">Ya no hay más decisiones hasta que se abra la próxima temporada.</p>';
+  if(!t.abierta){html=`<p class="texto ui" style="text-align:center">La temporada empieza el ${fechaCorta(t.inicio)}. ¡Vuelve entonces!</p>`}
+  else if(j.terminado){
+    html=`<div class="final"><div class="etiqueta">Final de la temporada</div><p class="texto" style="margin-top:12px">${esc(estado.final)}</p><div class="premio ui">Has llegado en<b>${j.diasFinal} días</b></div>${proxima}${compartirHtml()}</div>`;
+  }
+  else if(!j.perfil){
+    html=`<div class="etiqueta">Antes de empezar</div><div class="titulo">¿Quién eres?</div><p class="texto">${t.id===1?'No recuerdas tu nombre, pero hay cosas que no se olvidan: tu forma de enfrentarte al mundo.':'Antes de salir a la carretera, conviene saber con qué cuentas: tus manos, tu labia o tu cabeza.'}</p><div class="perfiles">${Object.entries(estado.perfiles).map(([k,v])=>`<button type="button" class="perfil" data-perfil="${k}"><b>${esc(v)}</b><span>${DESC[k]||''}</span></button>`).join('')}</div>`;
+  }
+  else if(j.jugadoHoy&&estado.ultimo){
+    const ul=estado.ultimo,varias=ul.escenas&&ul.escenas.length>1;
+    html=`<div class="resultado"><div class="etiqueta">Día ${j.dias} · ${esc(ul.titulo)}</div>`+
+      (varias?`<div style="margin-top:12px">${ul.escenas.map(hechaHtml).join('')}</div><div class="balance">Balance del capítulo: <b>${ul.suma>0?'+':''}${ul.suma}</b></div>${avanceHtml(ul.avance,ul.llegada)}`
+             :`<p class="ui" style="color:var(--muted);font-size:14px;margin:8px 0">Elegiste: «${esc(ul.opcion)}»</p>${avanceHtml(ul.avance,ul.llegada)}<p class="texto">${esc(ul.texto)}</p>`)+
+      `<div class="manana">Mañana, ${u()} ${j.pos}: <i>${esc(estado.etapa?estado.etapa.titulo:'')}</i><br>Próximo turno en<b id="cuenta">--:--:--</b></div>${compartirHtml()}</div>`;
+  }
+  else if(estado.etapa){
+    const e=estado.etapa,varias=e.escenas>1;
+    html=`<div class="etiqueta">${U()} ${e.n} de ${t.etapas} · Día ${j.dias+1}${varias?` · Escena ${e.escena} de ${e.escenas}`:''}</div><div class="titulo">${esc(e.titulo)}</div>`+
+      (varias&&e.hechas.length?e.hechas.map(hechaHtml).join(''):'')+
+      `${e.regreso?`<p class="regreso">${esc(e.regreso)}</p>`:''}<p class="texto">${esc(e.texto)}</p>
+      <div class="opciones">${e.opciones.map((o,i)=>`<button type="button" class="op" data-op="${i}">${esc(o.texto)}${o.perfil&&o.perfil===j.perfil?'<small>✦ Encaja con tu perfil</small>':''}</button>`).join('')}</div>`;
+  }
+  esc_.innerHTML=html;if(nuevo&&!SIN_ANIM){esc_.classList.remove('aparece');void esc_.offsetWidth;esc_.classList.add('aparece')}
+  esc_.querySelectorAll('[data-perfil]').forEach(b=>b.onclick=()=>elegirPerfil(b.dataset.perfil));
+  esc_.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>decidir(Number(b.dataset.op)));
+  activarCompartir();if($('cuenta'))iniciarCuenta();
+  guardarResumen();
+}
+async function llamar(ruta,cuerpo){
+  if(enviando)return null;enviando=true;
+  document.querySelectorAll('#escena button').forEach(b=>b.disabled=true);
+  try{const res=await fetch(ruta,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cuerpo)});const r=await res.json();
+    if(r.temporada)estado=r;
+    if(!res.ok)message.textContent=r.error||'No se ha podido completar.';else message.textContent='';
+    return res.ok?r:null}
+  catch(e){message.textContent='No se ha podido completar. Revisa la conexión.';return null}
+  finally{enviando=false;pintar(true)}
+}
+const elegirPerfil=p=>llamar('/api/historia/perfil',{perfil:p});
+const decidir=i=>llamar('/api/historia/decidir',{opcion:i});
+
+/* Para la portada y la racha: un registro por día de temporada */
+function guardarResumen(){
+  const j=estado.jugador,t=estado.temporada;if(!t.abierta||!j.perfil||!(j.jugadoHoy||j.terminado))return;
+  try{const s=JSON.parse(localStorage.getItem('hi_stats')||'{}');const k=t.diaMenu||t.dia;
+    if(j.jugadoHoy){s[k]={pos:j.pos,a:estado.ultimo?estado.ultimo.avance:0,f:j.diasFinal||0,t:t.id,n:t.etapas,u:u()};localStorage.setItem('hi_stats',JSON.stringify(s))}}catch(e){}
+}
+
+/* COMPARTIR */
+function textoCompartir(){
+  const j=estado.jugador,t=estado.temporada;
+  if(j.terminado)return `📖 ${t.nombre} (temporada ${t.id})\n🏁 ¡He llegado al final en ${j.diasFinal} días!`;
+  const ul=estado.ultimo;const fl=ul?(ul.avance>0?'⬆️'.repeat(ul.avance):ul.avance<0?'⬇️'.repeat(-ul.avance):'⏸️'):'';
+  const notas=ul&&ul.escenas&&ul.escenas.length>1?' '+ul.escenas.map(e=>e.nota>0?'✅':e.nota<0?'❌':'➖').join(''):'';
+  return `📖 ${t.nombre} · día ${j.dias}\n${notas.trim()?notas.trim()+' ':''}${fl} Voy por el ${u()} ${j.pos} de ${t.etapas}`.replace('por el etapa','por la etapa');
+}
+function compartirHtml(){return `<div class="sharebtns"><button type="button" class="wa" data-sh="wa">WhatsApp</button><button type="button" class="tg" data-sh="tg">Telegram</button>${navigator.share?'<button type="button" data-sh="nat">Más…</button>':''}<button type="button" class="alt" data-sh="cp">Copiar</button></div>`}
+function activarCompartir(){
+  const url=/^https?:/.test(location.href)?location.href:'',txt=textoCompartir(),msg=url?txt+'\n'+url:txt,abrir=u=>window.open(u,'_blank','noopener');
+  document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=async()=>{const k=b.dataset.sh;
+    if(k==='wa')abrir('https://wa.me/?text='+encodeURIComponent(msg));
+    else if(k==='tg')abrir('https://t.me/share/url?url='+encodeURIComponent(url||txt)+(url?'&text='+encodeURIComponent(txt):''));
+    else if(k==='nat')navigator.share(url?{text:txt,url}:{text:txt}).catch(()=>{});
+    else{try{await navigator.clipboard.writeText(msg);b.textContent='¡Copiado!'}catch(e){window.prompt('Copia:',msg)}}});
+}
+
+/* CUENTA ATRÁS hasta las 2:00 */
+let cuentaTimer=null;const HORA_CAMBIO=2;
+function segundosHastaCambio(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const ya=+p.hour*3600+ +p.minute*60+ +p.second;return ((HORA_CAMBIO*3600-ya)%86400+86400)%86400||86400}
+function iniciarCuenta(){if(cuentaTimer)clearInterval(cuentaTimer);const tic=()=>{const el=$('cuenta');if(!el){clearInterval(cuentaTimer);return}const t=segundosHastaCambio();if(t>=86400-2){el.textContent='¡Ya puedes decidir! Recarga la página';clearInterval(cuentaTimer);return}el.textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':')};tic();cuentaTimer=setInterval(tic,1000)}
+
+/* VENTANAS */
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-cierra'))m.classList.remove('open')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+$('btnAyuda').onclick=()=>$('mAyuda').classList.add('open');
+try{if(!localStorage.getItem('hi_visto')){$('mAyuda').classList.add('open');localStorage.setItem('hi_visto','1')}}catch(e){}
+
+(async function init(){
+  try{const res=await fetch('/api/historia/estado',{cache:'no-store'});if(!res.ok)throw new Error();estado=await res.json();pintar(true)}
+  catch(e){$('escena').innerHTML='<p class="texto ui" style="text-align:center">No se ha podido cargar la historia. Recarga la página.</p>'}
+})();
+</script>
+<script src="/menu.js" defer></script>
+</body>
+</html>
